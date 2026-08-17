@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title layout:title-pattern="$CONTENT_TITLE — Poulailler">Poulailler</title>
+<link rel="stylesheet" th:href="@{/css/styles.css}">
+</head>
+<body>
+<div class="app">
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="brand-mark"><svg viewBox="0 0 24 24" fill="none" stroke="var(--accent-deep)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c-3 0-4.5 2-4.5 4 0 1.6 1 2.6 1 2.6S6 11 6 14a6 6 0 0 0 12 0c0-3-2.5-4.4-2.5-4.4S16.5 9 16.5 7c0-1.4-1-2.6-1-2.6"/><circle cx="14.3" cy="7.2" r=".6" fill="var(--accent-deep)" stroke="none"/></svg></div>
+      <div>
+        <p class="brand-name">Poulailler</p>
+        <p class="brand-tag">Suivi &amp; rentabilité</p>
+      </div>
+    </div>
+
+    <!--
+      activePage est fourni par chaque contrôleur, ex. :
+      model.addAttribute("activePage", "pesee");
+      Chaque lien compare sa propre clé à activePage pour
+      s'auto-marquer "active" — plus besoin de dupliquer
+      la nav dans chaque page.
+    -->
+    <nav class="nav">
+      <p class="nav-group-label">Vue d'ensemble</p>
+      <a th:href="@{/}" class="nav-item" th:classappend="${activePage == 'dashboard'} ? ' active'"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg><span>Tableau de bord</span></a>
+
+      <p class="nav-group-label">Suivi</p>
+      <a th:href="@{/lots}" class="nav-item" th:classappend="${activePage == 'lots'} ? ' active'"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="9" r="3.2"/><circle cx="16" cy="9" r="3.2"/><path d="M2.5 20c.6-3.3 2.9-5 5.5-5s4.9 1.7 5.5 5"/><path d="M10.5 20c.6-3.3 2.9-5 5.5-5s4.9 1.7 5.5 5"/></svg><span>Poussins / Lots</span></a>
+      <a th:href="@{/consommation-journaliere}" class="nav-item" th:classappend="${activePage == 'consommation'} ? ' active'"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10a8 5 0 0 0 16 0"/><path d="M4 10a8 5 0 0 1 16 0"/><path d="M4 10v3a8 5 0 0 0 16 0v-3"/></svg><span>Suivi journalier</span></a>
+      <a th:href="@{/pesee}" class="nav-item" th:classappend="${activePage == 'pesee'} ? ' active'"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v3"/><path d="M5 6h14"/><path d="M5 6 2 13a3 3 0 0 0 6 0L5 6Z"/><path d="M19 6l-3 7a3 3 0 0 0 6 0l-3-7Z"/><rect x="7" y="16" width="10" height="5" rx="1"/></svg><span>Pesée / Croissance</span></a>
+      <a th:href="@{/vaccins}" class="nav-item" th:classappend="${activePage == 'vaccins'} ? ' active'"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 4 6v6c0 5 3.4 8.4 8 10 4.6-1.6 8-5 8-10V6l-8-4Z"/><path d="M9 12l2 2 4-4"/></svg><span>Vaccins &amp; traitements</span></a>
+      <a th:href="@{/mortalite}" class="nav-item" th:classappend="${activePage == 'mortalite'} ? ' active'"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v6"/><path d="M12 16.5h.01"/></svg><span>Mortalité</span></a>
+      <a th:href="@{/ventes}" class="nav-item" th:classappend="${activePage == 'ventes'} ? ' active'"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12 12 3l9 9"/><path d="M5 10v10h14V10"/><path d="M9 20v-6h6v6"/></svg><span>Ventes</span></a>
+
+      <p class="nav-group-label">Réglages</p>
+      <a th:href="@{/categories-nourriture}" class="nav-item" th:classappend="${activePage == 'categories-nourriture'} ? ' active'"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="6" rx="1.5"/><rect x="3" y="14" width="18" height="6" rx="1.5"/><path d="M7 10v4"/><path d="M17 10v4"/></svg><span>Catégories &amp; stades</span></a>
+      <a th:href="@{/configuration-nourriture}" class="nav-item" th:classappend="${activePage == 'configuration-nourriture'} ? ' active'"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="6" x2="20" y2="6"/><circle cx="9" cy="6" r="2.1"/><line x1="4" y1="12" x2="20" y2="12"/><circle cx="16" cy="12" r="2.1"/><line x1="4" y1="18" x2="20" y2="18"/><circle cx="11" cy="18" r="2.1"/></svg><span>Configuration nourriture</span></a>
+      <a th:href="@{/stock-nourriture}" class="nav-item" th:classappend="${activePage == 'stock-nourriture'} ? ' active'"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8 12 3 3 8v8l9 5 9-5z"/><path d="M3 8l9 5 9-5"/><path d="M12 13v8"/></svg><span>Stock nourriture</span></a>
+
+      <p class="nav-group-label">Rapports</p>
+      <a th:href="@{/rentabilite}" class="nav-item" th:classappend="${activePage == 'rentabilite'} ? ' active'"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17 9 11l4 4 8-8"/><path d="M15 6h6v6"/></svg><span>Rentabilité</span></a>
+    </nav>
+
+    <div class="sidebar-footer" th:if="${lotActif != null}">
+      <p class="sidebar-footer-label">Lot actif</p>
+      <div class="lot-active">
+        <span><span class="lot-dot"></span><span th:text="${lotActif.nom}">Lot n°1 — Test</span></span>
+        <span style="color:var(--ink-faint)" th:text="'J+' + ${lotActif.ageJours}">J+26</span>
+      </div>
+    </div>
+  </aside>
+
+  <!--
+    Point d'injection : chaque page fournit un <main layout:fragment="content">
+    qui vient remplacer ce bloc. Le contenu par défaut ci-dessous n'est
+    affiché que si une page oublie de définir le fragment (utile pour
+    repérer une erreur d'intégration).
+  -->
+  <main class="content" layout:fragment="content">
+    <p>Contenu non défini pour cette page.</p>
+  </main>
+</div>
+
+<script th:src="@{/js/app.js}"></script>
+</body>
+</html>

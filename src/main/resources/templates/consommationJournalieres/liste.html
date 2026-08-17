@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org" xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+  layout:decorate="~{layout}">
+
+<head>
+  <title th:text="${titrePage}">Titre par défaut</title>
+</head>
+
+<body>
+  <main layout:fragment="content">
+    <div class="page-head">
+      <p class="eyebrow">Suivi</p>
+      <div class="page-title-row">
+        <div>
+          <h1 class="page-title">Suivi journalier</h1>
+          <p class="page-desc">Ce que chaque lot a mangé, jour par jour — la base du calcul de coût et de
+            rentabilité.
+          </p>
+        </div>
+      </div>
+      <hr class="rule">
+    </div>
+
+    <div class="alert alert-success" th:if="${succes}" th:text="${succes}"></div>
+    <div class="alert alert-error" th:if="${erreur}" th:text="${erreur}"></div>
+
+    <div class="card" style="margin-bottom:24px">
+      <table>
+        <thead>
+          <tr>
+            <th>Lot</th>
+            <th th:each="typeNourriture : ${typeNourritures}" th:text="${typeNourriture.nom}"></th>
+            <th class="num">Cout total</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr th:if="${#lists.isEmpty(resumeConsommations)}">
+            <td colspan="4" style="text-align:center;color:var(--ink-faint)">Aucun lot enregistré pour l'instant.
+            </td>
+          </tr>
+          <tr th:each="resumeConsommation : ${resumeConsommations}" style="cursor:pointer">
+            <td style="font-weight:bold" th:text="${resumeConsommation.nomLot}"></td>
+            <td class="mono" th:each="detail : ${resumeConsommation.details}" th:text="${detail.quantiteTotale}"></td>
+            <td class="num"
+              th:text="${#numbers.formatDecimal(resumeConsommation.coutTotal, 1, 'WHITESPACE', 2, 'POINT')} + ' Ar'">
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="grid grid-2-1">
+      <div class="card" style="padding:0">
+        <div style="padding:18px 20px 4px">
+          <p class="card-title">Historique de consommation</p>
+          <p class="card-sub">Lot n°1 — Test</p>
+        </div>
+        <table style="margin-top:8px">
+          <thead>
+            <tr>
+              <th>Date</th>
+              <th>Type de nourriture</th>
+              <th class="num">Quantité</th>
+              <th class="num">Coût</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="mono">08 août 2026</td>
+              <td>Provende croissance</td>
+              <td class="num">6 kg</td>
+              <td class="num">22 800 Ar</td>
+            </tr>
+            <tr>
+              <td class="mono">01 août 2026</td>
+              <td>Provende croissance</td>
+              <td class="num">10 kg</td>
+              <td class="num">45 000 Ar</td>
+            </tr>
+            <tr>
+              <td class="mono">24 juil. 2026</td>
+              <td>Provende démarrage</td>
+              <td class="num">4 kg</td>
+              <td class="num">18 000 Ar</td>
+            </tr>
+            <tr>
+              <td class="mono">18 juil. 2026</td>
+              <td>Provende démarrage</td>
+              <td class="num">4 kg</td>
+              <td class="num">18 000 Ar</td>
+            </tr>
+          </tbody>
+          <tfoot>
+            <tr>
+              <td colspan="2" style="font-weight:600;padding:12px">Total</td>
+              <td class="num" style="font-weight:600;padding:12px">20 kg</td>
+              <td class="num" style="font-weight:600;padding:12px">103 800 Ar</td>
+            </tr>
+          </tfoot>
+        </table>
+      </div>
+
+      <div class="card">
+        <p class="card-title" style="margin-bottom:14px">Ajouter une saisie</p>
+        <div class="field"><label>Lot</label>
+          <select>
+            <option>Lot n°1 — Test</option>
+          </select>
+        </div>
+        <div class="field"><label>Date</label><input class="mono" value="13/08/2026"></div>
+        <div class="field"><label>Type de nourriture</label>
+          <select>
+            <option>Provende démarrage</option>
+            <option>Provende croissance</option>
+            <option>Provende développement</option>
+            <option>Salade</option>
+          </select>
+        </div>
+        <div class="field"><label>Quantité (kg)</label><input class="mono" placeholder="0,0"></div>
+        <div class="callout" style="margin-bottom:16px">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+            stroke-linejoin="round">
+            <circle cx="12" cy="12" r="9" />
+            <path d="M12 8v5" />
+            <path d="M12 16h.01" />
+          </svg>
+          <div>Le coût est calculé automatiquement avec le prix actuel du type choisi, et la quantité est
+            retirée du
+            stock.</div>
+        </div>
+        <button class="btn btn-primary" style="width:100%;justify-content:center">Ajouter la saisie</button>
+      </div>
+    </div>
+
+  </main>
+
+</body>
+
+</html>

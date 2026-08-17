@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org" xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+  layout:decorate="~{layout}">
+
+<head>
+  <title th:text="${titrePage}">Titre par défaut</title>
+</head>
+
+<body>
+  <main layout:fragment="content">
+    <div class="page-head">
+      <p class="eyebrow">Suivi</p>
+      <div class="page-title-row">
+        <div>
+          <h1 class="page-title">Poussins / Lots</h1>
+          <p class="page-desc">Chaque lot regroupe un groupe de poussins entrés le même jour, pour comparer leur
+            rentabilité.</p>
+        </div>
+      </div>
+      <hr class="rule">
+    </div>
+
+    <div class="page-title-row" style="margin:-10px 0 20px">
+      <span></span>
+      <button class="btn btn-primary" onclick="openModal('modal-nouveau-lot')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+          stroke-linejoin="round">
+          <path d="M12 5v14M5 12h14" />
+        </svg>
+        Nouveau lot
+      </button>
+    </div>
+
+    <div class="alert alert-success" th:if="${succes}" th:text="${succes}"></div>
+    <div class="alert alert-error" th:if="${erreur}" th:text="${erreur}"></div>
+
+    <div class="card" style="margin-bottom:24px">
+      <table>
+        <thead>
+          <tr>
+            <th>Lot</th>
+            <th>Date d'entrée</th>
+            <th class="num">Effectif initial</th>
+            <th class="num">Effectif actuel</th>
+            <th>Statut</th>
+            <th class="num">Coût d'achat</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr th:if="${#lists.isEmpty(lots)}">
+            <td colspan="4" style="text-align:center;color:var(--ink-faint)">Aucun lot enregistré pour l'instant.
+            </td>
+          </tr>
+          <tr th:each="lot : ${lots}" th:onclick="'window.location=\'' + @{/lots/{id}(id=${lot.id})} + '\''"
+            style="cursor:pointer">
+            <td style="font-weight:bold" th:text="${lot.nom}"></td>
+            <td class="mono" th:text="${#temporals.format(lot.dateDebut, 'dd MMM yyyy')}"></td>
+            <td class="num" th:text="${lot.effectifInitial}"></td>
+            <td class="num" th:text="${lot.effectifActuel}"></td>
+            <td><span class="tag tag-progress" th:text="${lot.statutLot.libelle}"></span></td>
+            <td class="num"
+              th:text="${#numbers.formatDecimal(lot.prixAchat * lot.effectifInitial, 1, 'WHITESPACE', 2, 'POINT')} + ' Ar'">
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <!-- 
+    <div class="section-head">
+      <h2>Lot n°1 — détail</h2>
+    </div>
+
+    <div class="grid grid-3" style="margin-bottom:20px">
+      <div class="card">
+        <p class="stat-label">Prix d'achat</p>
+        <div class="stat-value" style="font-size:20px">40 000<span class="stat-unit">Ar / poussin</span></div>
+      </div>
+      <div class="card">
+        <p class="stat-label">Taux de survie</p>
+        <div class="stat-value" style="font-size:20px">96,6<span class="stat-unit">%</span></div>
+      </div>
+      <div class="card">
+        <p class="stat-label">Âge</p>
+        <div class="stat-value" style="font-size:20px">26<span class="stat-unit">jours</span></div>
+      </div>
+    </div>
+
+    <div class="grid grid-2">
+      <div class="card">
+        <p class="card-title" style="margin-bottom:14px">Informations générales</p>
+        <div class="field"><label>Nom du lot</label><input value="Lot n°1 — Test"></div>
+        <div class="field-row">
+          <div class="field"><label>Date d'entrée</label><input class="mono" value="18/07/2026"></div>
+          <div class="field"><label>Effectif initial</label><input class="mono" value="59"></div>
+        </div>
+        <div class="field"><label>Fournisseur / origine</label><input placeholder="Ex. Direction de l'élevage"></div>
+        <div class="field" style="margin-bottom:0"><label>Notes</label><textarea
+            rows="2">Premier lot, sert de référence pour évaluer la rentabilité avant d'agrandir l'élevage.</textarea>
+        </div>
+      </div>
+      <div class="card">
+        <p class="card-title" style="margin-bottom:14px">Jalons</p>
+        <table>
+          <tbody>
+            <tr>
+              <td class="mono" style="width:110px">18 juil.</td>
+              <td>Entrée du lot — 59 poussins</td>
+            </tr>
+            <tr>
+              <td class="mono">22 juil.</td>
+              <td>Premières plumes observées</td>
+            </tr>
+            <tr>
+              <td class="mono">01 août</td>
+              <td>Passage en provende croissance</td>
+            </tr>
+            <tr>
+              <td class="mono">18 août</td>
+              <td><span class="tag tag-rust">À venir</span> Vaccination prévue</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div> -->
+
+
+    <div class="modal-overlay" id="modal-nouveau-lot">
+      <div class="modal">
+        <div class="modal-head">
+          <div>
+            <p class="modal-title">Nouveau lot</p>
+            <p class="modal-sub">Un lot regroupe les poussins entrés le même jour.</p>
+          </div>
+          <button class="modal-close" onclick="closeModal('modal-nouveau-lot')" aria-label="Fermer">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+              stroke-linejoin="round">
+              <path d="M18 6 6 18" />
+              <path d="M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+        <form th:action="@{/lots/ajouter}" th:object="${nouvelleLot}" method="post">
+          <div class="field">
+            <label>Nom du lot</label>
+            <input type="text" th:field="*{nom}" placeholder="Ex. Lot n°2 — Croissance">
+          </div>
+          <div class="field-row">
+            <div class="field">
+              <label>Date d'entrée</label>
+              <input class="mono" type="datetime-local" th:field="*{dateDebut}" placeholder="jj/mm/aaaa">
+            </div>
+            <div class="field">
+              <label>Effectif initial</label>
+              <input class="mono" type="number" th:field="*{effectifInitial}" placeholder="Ex. 50">
+            </div>
+          </div>
+          <div class="field-row">
+            <div class="field">
+              <label>Prix d'achat (Ar / poussin)</label>
+              <input class="mono" type="number" th:field="*{prixAchat}" placeholder="Ex. 40 000">
+            </div>
+            <div class="field">
+              <label>Fournisseur / origine</label>
+              <input type="text" th:field="*{fournisseur}" placeholder="Optionnel">
+            </div>
+          </div>
+          <div class="field" style="margin-bottom:20px">
+            <label>Notes</label>
+            <textarea rows="2" type="text" th:field="*{notes}" placeholder="Détails utiles..."></textarea>
+          </div>
+          <div class="modal-actions">
+            <button type="button" class="btn" onclick="closeModal('modal-nouveau-lot')">Annuler</button>
+            <button type="submit" class="btn btn-primary">Créer le lot</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </main>
+
+</body>
+
+</html>
