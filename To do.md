@@ -185,38 +185,38 @@
 
 ### 3.1 Modèle — `VaccinTraitement`, `TypeVaccintraitement`, `StatutVaccinTraitement`
 
-- [ ] Model `VaccinTraitement` (id, idLot, date, idTypeVaccinTraitement, produit, cout, idStatut, notes)
-- [ ] Model `TypeVaccintraitement` (id, libelle)
-- [ ] Model `StatutVaccinTraitement` (id, libelle)
+- [x] Model `VaccinTraitement` (id, idLot, date, idTypeVaccinTraitement, produit, cout, idStatut, notes)
+- [x] Model `TypeVaccintraitement` (id, libelle)
+- [x] Model `StatutVaccinTraitement` (id, libelle)
 
 ---
 
 ### 3.2 Repository — `VaccinTraitementRepository`, `TypeVaccintraitementRepository`, `StatutVaccinTraitementRepository`
 
-- [ ] VaccinTraitementRepository
-  - [ ] `VaccinTraitementRepository extends JpaRepository<VaccinTraitement, Integer>`
+- [x] VaccinTraitementRepository
+  - [x] `VaccinTraitementRepository extends JpaRepository<VaccinTraitement, Integer>`
 
-- [ ] TypeVaccintraitementRepository
-  - [ ] `TypeVaccintraitementRepository extends JpaRepository<TypeVaccintraitement, Integer>`
+- [x] TypeVaccintraitementRepository
+  - [x] `TypeVaccintraitementRepository extends JpaRepository<TypeVaccintraitement, Integer>`
 
-- [ ] StatutVaccinTraitementRepository
-  - [ ] `StatutVaccinTraitementRepository extends JpaRepository<StatutVaccinTraitement, Integer>`
+- [x] StatutVaccinTraitementRepository
+  - [x] `StatutVaccinTraitementRepository extends JpaRepository<StatutVaccinTraitement, Integer>`
 
 ---
 
 ### 3.3 Service — `VaccinTraitementService`, `TypeVaccintraitementService`, `StatutVaccinTraitementService`
 
-- [ ] VaccinTraitementService
-  - [ ] `Void save(VaccinTraitement vaccinTraitement)` — inserer un consommation journaliere  dans la base de donnée
-  - [ ] `List<VaccinTraitement> getAll()` — récupère toutes les consommations journalieres
-  - [ ] `VaccinTraitement getById(int id)` — récupère un consommation journaliere 
-  - [ ] `Void delete(int id)` — supprimer un VaccinTraitement
+- [x] VaccinTraitementService
+  - [x] `Void save(VaccinTraitement vaccinTraitement)` — inserer un consommation journaliere  dans la base de donnée
+  - [x] `List<VaccinTraitement> getAll()` — récupère toutes les consommations journalieres
+  - [x] `VaccinTraitement getById(int id)` — récupère un consommation journaliere 
+  - [x] `Void delete(int id)` — supprimer un VaccinTraitement
 
-- [ ] TypeVaccintraitementService
-  - [ ] `List<TypeVaccinTraitement> getAll()` — récupère toutes les consommations journalieres
+- [x] TypeVaccintraitementService
+  - [x] `List<TypeVaccinTraitement> getAll()` — récupère toutes les consommations journalieres
 
-- [ ] StatutVaccinTraitementService
-  - [ ] `List<StatutVaccinTraitement> getAll()` — récupère toutes les consommations journalieres
+- [x] StatutVaccinTraitementService
+  - [x] `List<StatutVaccinTraitement> getAll()` — récupère toutes les consommations journalieres
 
 ---
 
@@ -226,19 +226,16 @@
   - Prend la liste des `VaccinTraitement`: [date, lot, type, statut, cout]
   - Prend la liste des `TypeVaccinTraitement`, a utiliser dans le formulaire
   - Prend la liste des `StatutVaccinTraitement`, a utiliser dans le formulaire
+  - Prend la liste des `lot`, a utiliser dans le formulaire
   - Afficher dans `vaccinTraitement/liste.html`
 
-- [ ] `POST /vaccinTraitement/id/ajouter`
+- [x] `POST /vaccinTraitement/ajouter`
   - Prend le `vaccinTraitement` a ajouter et l'insert dans la base
   - Reste dans `vaccinTraitement/liste.html`, la formulaire de modification est afficher par js
-
-- [ ] `GET /vaccin-traitement/id/detail`
-  - Prend le `vaccinTraitement` a voir
-  - Afficher dans `vaccinTraitement/detail.html`
-
-- [ ] `POST /vaccin-traitement/id/modifier`
+  - 
+- [x] `POST /vaccin-traitement/id/modifier`
   - Prend le `vaccinTraitement` modifier et l'insert dans la base
-  - Reste dans `vaccinTraitement/detail.html`, la formulaire de modification est afficher par js
+  - Reste dans `vaccinTraitement/liste.html`, la formulaire de modification est afficher par js
 
 - [ ] `GET /vaccin-traitement/id/supprimer`
   - Supprime le `vaccinTraitement` par son id
@@ -248,9 +245,8 @@
 
 ### 3.5 Page Thymeleaf
 
-- [ ] Création des pages pour les vaccinTraitement dans:
-  - [ ] `vaccinTraitement/liste.html`
-  - [ ] `vaccinTraitement/detail.html`
+- [x] Création des pages pour les vaccinTraitement dans:
+  - [x] `vaccinTraitement/liste.html`
 
 
 ---
@@ -259,8 +255,8 @@
 
 ### 4.1 Modèle — `Mortalite`, `CauseMortalite`
 
-- [ ] Model `Mortalite` (id, idLot, date, nombre, cause, notes)
-- [ ] Model `CauseMortalite` (id, libelle)
+- [x] Model `Mortalite` (id, idLot, date, nombre, cause, notes)
+- [x] Model `CauseMortalite` (id, libelle)
 
 ---
 

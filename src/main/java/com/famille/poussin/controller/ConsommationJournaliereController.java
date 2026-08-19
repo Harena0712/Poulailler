@@ -26,9 +26,6 @@ public class ConsommationJournaliereController {
     private LotService lotService;
 
     @Autowired
-    private StatutLotService statutlotService;
-
-    @Autowired
     private ObservationLotService observationLotService;
 
     @GetMapping
@@ -46,7 +43,7 @@ public class ConsommationJournaliereController {
         mv.addObject("lots", lots);
         mv.addObject("resumeConsommations", resumeConsommations);
         mv.addObject("activePage", "consommation");
-        mv.addObject("titrePage", "Poussins / Lots");
+        mv.addObject("titrePage", "Suivi journalier");
 
         return mv;
     }
@@ -66,61 +63,61 @@ public class ConsommationJournaliereController {
         return "redirect:/consommation-journaliere";
     }
 
-    @GetMapping("/{id}")
-    public ModelAndView detail(@PathVariable("id") Integer id) {
-        Lot lot = lotService.getById(id);
-        long ageLot = lotService.ageLot(id);
-        double tauxSurvie = lotService.tauxSurvieLot(id);
+    // @GetMapping("/{id}")
+    // public ModelAndView detail(@PathVariable("id") Integer id) {
+    //     Lot lot = lotService.getById(id);
+    //     long ageLot = lotService.ageLot(id);
+    //     double tauxSurvie = lotService.tauxSurvieLot(id);
 
-        List<ObservationLot> observationLots = observationLotService.getAllByIdLot(lot);
-        for (ObservationLot observationLot : observationLots) {
-            System.out.println(observationLot.getDate());
-            System.out.println(observationLot.getObservation());
-        }
+    //     List<ObservationLot> observationLots = observationLotService.getAllByIdLot(lot);
+    //     for (ObservationLot observationLot : observationLots) {
+    //         System.out.println(observationLot.getDate());
+    //         System.out.println(observationLot.getObservation());
+    //     }
 
-        ModelAndView mv = new ModelAndView("lot/detail");
-        mv.addObject("lot", lot);
-        mv.addObject("observationLots", observationLots);
-        mv.addObject("ageLot", ageLot);
-        mv.addObject("tauxSurvie", tauxSurvie);
-        mv.addObject("numLot", id);
-        mv.addObject("nouvelleObservation", new String());
-        mv.addObject("activePage", "lots");
-        mv.addObject("titrePage", "Poussins / Lots");
+    //     ModelAndView mv = new ModelAndView("lot/detail");
+    //     mv.addObject("lot", lot);
+    //     mv.addObject("observationLots", observationLots);
+    //     mv.addObject("ageLot", ageLot);
+    //     mv.addObject("tauxSurvie", tauxSurvie);
+    //     mv.addObject("numLot", id);
+    //     mv.addObject("nouvelleObservation", new String());
+    //     mv.addObject("activePage", "lots");
+    //     mv.addObject("titrePage", "Poussins / Lots");
 
-        return mv;
-    }
+    //     return mv;
+    // }
 
-    @PostMapping("/{id}/observation")
-    public String observation(@RequestParam("observation") String observation, @PathVariable("id") Integer id, RedirectAttributes redirectAttributes) {
+    // @PostMapping("/{id}/observation")
+    // public String observation(@RequestParam("observation") String observation, @PathVariable("id") Integer id, RedirectAttributes redirectAttributes) {
         
-        try {
-            Lot lot = lotService.getById(id);
-            ObservationLot observationLot = new ObservationLot(lot, observation);
+    //     try {
+    //         Lot lot = lotService.getById(id);
+    //         ObservationLot observationLot = new ObservationLot(lot, observation);
 
-            observationLotService.save(observationLot);
+    //         observationLotService.save(observationLot);
 
-            redirectAttributes.addFlashAttribute("succes", "L'observation a été ajouter avec succès.");
-        } catch (Exception e) {
-             e.printStackTrace();
-            redirectAttributes.addFlashAttribute("erreur", "Erreur lors de l'ajout de l'observation");
-        }
+    //         redirectAttributes.addFlashAttribute("succes", "L'observation a été ajouter avec succès.");
+    //     } catch (Exception e) {
+    //          e.printStackTrace();
+    //         redirectAttributes.addFlashAttribute("erreur", "Erreur lors de l'ajout de l'observation");
+    //     }
 
-        return "redirect:/lots/" + id;
-    }
+    //     return "redirect:/lots/" + id;
+    // }
 
-    @PostMapping("/{id}/supprimer")
-    public String suppression(@PathVariable("id") Integer id, RedirectAttributes redirectAttributes) {
+    // @PostMapping("/{id}/supprimer")
+    // public String suppression(@PathVariable("id") Integer id, RedirectAttributes redirectAttributes) {
 
-        try {
-            Lot lot = lotService.getById(id);
-            lotService.delete(lot);
+    //     try {
+    //         Lot lot = lotService.getById(id);
+    //         lotService.delete(lot);
 
-            redirectAttributes.addFlashAttribute("succes", "Le lot a été supprimer avec succès.");
-        } catch (Exception e) {
-            redirectAttributes.addFlashAttribute("erreur", "Impossible de supprimer le lot");
-        }
+    //         redirectAttributes.addFlashAttribute("succes", "Le lot a été supprimer avec succès.");
+    //     } catch (Exception e) {
+    //         redirectAttributes.addFlashAttribute("erreur", "Impossible de supprimer le lot");
+    //     }
 
-        return "redirect:/lots";
-    }
+    //     return "redirect:/lots";
+    // }
 }

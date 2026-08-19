@@ -21,6 +21,51 @@ function openSupprimerLot(nom){
   openModal('modal-supprimer-lot');
 }
 
+function openModifierVaccin(id){
+  // fetch vaccinTraitement by id and prefill modal
+  if(!id) return;
+  fetch('/vaccin-traitement/' + id)
+    .then(function(res){ if(!res.ok) throw new Error('Network error'); return res.json(); })
+    .then(function(data){
+      // populate fields if present
+      var form = document.getElementById('form-modifier-vaccin');
+      if(form) {
+        // set form action to submit to the proper endpoint
+        form.setAttribute('action', '/vaccin-traitement/' + data.id + '/modifier');
+      }
+
+      var elLot = document.getElementById('modal-lot');
+      if(elLot && data.lot && data.lot.id) elLot.value = data.lot.id;
+
+      var elDate = document.getElementById('modal-date');
+      if(elDate && data.date){
+        // server returns yyyy-MM-dd'T'HH:mm — set directly for datetime-local
+        elDate.value = data.date;
+      }
+
+      var elType = document.getElementById('modal-type');
+      if(elType && data.typeVaccintraitement && data.typeVaccintraitement.id) elType.value = data.typeVaccintraitement.id;
+
+      var elProduit = document.getElementById('modal-produit');
+      if(elProduit) elProduit.value = data.produit || '';
+
+      var elCout = document.getElementById('modal-cout');
+      if(elCout) elCout.value = data.cout != null ? data.cout : '';
+
+      var elStatut = document.getElementById('modal-statut');
+      if(elStatut && data.statut && data.statut.id) elStatut.value = data.statut.id;
+
+      var elNotes = document.getElementById('modal-notes');
+      if(elNotes) elNotes.value = data.notes || '';
+
+      openModal('modal-modifier-vaccin');
+    })
+    .catch(function(err){
+      console.error('Erreur fetch vaccin:', err);
+      openModal('modal-modifier-vaccin');
+    });
+}
+
 document.addEventListener('click', function(e){
   if(e.target.classList && e.target.classList.contains('modal-overlay')){
     closeModal(e.target.id);
