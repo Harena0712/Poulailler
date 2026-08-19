@@ -73,11 +73,17 @@ public class ConsommationJournaliereService {
             // Parcourir tous les types de nourriture pour combler les vides
             for (TypeNourriture type : tousLesTypes) {
                 BigDecimal quantiteTotale = quantiteParType.getOrDefault(type, BigDecimal.ZERO);
+                String unite = type.getUnite().getLibelle();
+
+                System.out.println(type.getUnite());
+                System.out.println(unite);
+                System.out.println(unite);
+                System.out.println(unite);
                 BigDecimal prixKg = prixNourritureService.getPrixActuel(type);
                 BigDecimal coutType = quantiteTotale.multiply(prixKg);
 
                 details.add(new DetailConsommationTypeDTO(
-                        type.getId(), type.getNom(), quantiteTotale, prixKg, coutType));
+                        type.getId(), type.getNom(), quantiteTotale, unite, prixKg, coutType));
 
                 coutTotalLot = coutTotalLot.add(coutType);
             }
@@ -89,8 +95,8 @@ public class ConsommationJournaliereService {
     }
 
     public List<ConsommationJournaliere> getConsommationsDuJour() {
-        LocalDateTime debutJournee = LocalDate.now().atStartOfDay(); // aujourd'hui 00:00:00
-        LocalDateTime finJournee = LocalDate.now().atTime(LocalTime.MAX); // aujourd'hui 23:59:59.999999999
+        LocalDateTime debutJournee = LocalDate.now().atStartOfDay();
+        LocalDateTime finJournee = LocalDate.now().atTime(LocalTime.MAX);
 
         return repo.findByDateBetween(debutJournee, finJournee);
     }

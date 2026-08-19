@@ -21,18 +21,24 @@ public class TypeNourriture {
     @JoinColumn(name = "idStade")
     private StadeNourriture stade;
 
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "idUnite")
+    private Unite unite;
+
     public TypeNourriture() {}
 
-    public TypeNourriture(String nom, CategorieNourriture categorie, StadeNourriture stade) {
+    public TypeNourriture(String nom, CategorieNourriture categorie, StadeNourriture stade, Unite unite) {
         this.nom = nom;
         this.categorie = categorie;
         this.stade = stade;
+        this.unite = unite;
     }
-
-    public TypeNourriture(int id, String nom, CategorieNourriture categorie, StadeNourriture stade) {
+    
+    public TypeNourriture(int id, String nom, CategorieNourriture categorie, StadeNourriture stade, Unite unite) {
         this.id = id;
         this.nom = nom;
         this.categorie = categorie;
+        this.unite = unite;
         this.stade = stade;
     }
 
@@ -47,4 +53,11 @@ public class TypeNourriture {
 
     public StadeNourriture getStade() { return stade; }
     public void setStade(StadeNourriture stade) { this.stade = stade; }
+
+    public Unite getUnite() {
+        return unite;
+    }
+    public void setUnite(Unite unite) {
+        this.unite = unite;
+    }
 }

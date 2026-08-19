@@ -34,12 +34,16 @@ public class ConsommationJournaliereController {
     @GetMapping
     public ModelAndView liste() {
         List<ConsommationJournaliere> consommationJournalieres = consommationJournaliereService.getConsommationsDuJour();
-        List<TypeNourriture> typeNourritures = typeNourritureService.getAll();
         List<ResumeConsommationDTO> resumeConsommations = consommationJournaliereService.resumeParLot();
+        
+        List<TypeNourriture> typeNourritures = typeNourritureService.getAll();
+        List<Lot> lots = lotService.getAll();
 
         ModelAndView mv = new ModelAndView("consommationJournalieres/liste");
         mv.addObject("consommationJournalieres", consommationJournalieres);
         mv.addObject("typeNourritures", typeNourritures);
+        mv.addObject("ConsommationJournaliere", new ConsommationJournaliere());
+        mv.addObject("lots", lots);
         mv.addObject("resumeConsommations", resumeConsommations);
         mv.addObject("activePage", "consommation");
         mv.addObject("titrePage", "Poussins / Lots");
@@ -48,23 +52,18 @@ public class ConsommationJournaliereController {
     }
 
     @PostMapping("/ajouter")
-    public String ajout(@ModelAttribute("nouvelleLot") Lot lot, RedirectAttributes redirectAttributes) {
+    public String ajout(@ModelAttribute("ConsommationJournaliere") ConsommationJournaliere consommationJournaliere, RedirectAttributes redirectAttributes) {
 
         try {
-            StatutLot statut = statutlotService.getByLibelle("En cours");
+            consommationJournaliereService.save(consommationJournaliere);
 
-            lot.setEffectifActuel(lot.getEffectifInitial());
-            lot.setStatutLot(statut);
-
-            lotService.save(lot);
-
-            redirectAttributes.addFlashAttribute("succes", "Nouveau lot enregistré avec succès.");
+            redirectAttributes.addFlashAttribute("succes", "Consommation enregistré avec succès.");
         } catch (Exception e) {
             redirectAttributes.addFlashAttribute("erreur",
-                    "Impossible de créer le lot. Vérifie les informations saisies et réessaie.");
+                    "Impossible d'enregistrer la Consommation. Vérifie les informations saisies et réessaie.");
         }
 
-        return "redirect:/lots";
+        return "redirect:/consommation-journaliere";
     }
 
     @GetMapping("/{id}")

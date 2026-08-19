@@ -6,13 +6,15 @@ public class DetailConsommationTypeDTO {
     private Integer idTypeNourriture;
     private String nomTypeNourriture;
     private BigDecimal quantiteTotale;
+    private String unite;
     private BigDecimal prixKgActuel;
     private BigDecimal coutTotal;
 
-    public DetailConsommationTypeDTO(Integer idTypeNourriture, String nomTypeNourriture, BigDecimal quantiteTotale, BigDecimal prixKgActuel, BigDecimal coutTotal) {
+    public DetailConsommationTypeDTO(Integer idTypeNourriture, String nomTypeNourriture, BigDecimal quantiteTotale, String unite, BigDecimal prixKgActuel, BigDecimal coutTotal) {
         this.idTypeNourriture = idTypeNourriture;
         this.nomTypeNourriture = nomTypeNourriture;
         this.quantiteTotale = quantiteTotale;
+        this.unite = unite;
         this.prixKgActuel = prixKgActuel;
         this.coutTotal = coutTotal;
     }
@@ -22,4 +24,8 @@ public class DetailConsommationTypeDTO {
     public BigDecimal getQuantiteTotale() { return quantiteTotale; }
     public BigDecimal getPrixKgActuel() { return prixKgActuel; }
     public BigDecimal getCoutTotal() { return coutTotal; }
+
+    public String getUnite() {
+        return unite;
+    }
 }

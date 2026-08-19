@@ -40,7 +40,8 @@
           </tr>
           <tr th:each="resumeConsommation : ${resumeConsommations}" style="cursor:pointer">
             <td style="font-weight:bold" th:text="${resumeConsommation.nomLot}"></td>
-            <td class="mono" th:each="detail : ${resumeConsommation.details}" th:text="${detail.quantiteTotale}"></td>
+            <td class="mono" th:each="detail : ${resumeConsommation.details}"
+              th:text="${detail.quantiteTotale + ' ' + detail.unite}"></td>
             <td class="num"
               th:text="${#numbers.formatDecimal(resumeConsommation.coutTotal, 1, 'WHITESPACE', 2, 'POINT')} + ' Ar'">
             </td>
@@ -53,82 +54,90 @@
       <div class="card" style="padding:0">
         <div style="padding:18px 20px 4px">
           <p class="card-title">Historique de consommation</p>
-          <p class="card-sub">Lot n°1 — Test</p>
+          <p class="card-sub"> Consommation d'aujourd'hui de tout les lots</p>
         </div>
         <table style="margin-top:8px">
           <thead>
             <tr>
               <th>Date</th>
+              <th>Lot</th>
               <th>Type de nourriture</th>
               <th class="num">Quantité</th>
-              <th class="num">Coût</th>
             </tr>
           </thead>
           <tbody>
-            <tr>
-              <td class="mono">08 août 2026</td>
-              <td>Provende croissance</td>
-              <td class="num">6 kg</td>
-              <td class="num">22 800 Ar</td>
+            <tr th:if="${#lists.isEmpty(consommationJournalieres)}">
+              <td colspan="4" style="text-align:center;color:var(--ink-faint)">Aucune Consommation enregistrée pour
+                l'instant.
+              </td>
             </tr>
-            <tr>
-              <td class="mono">01 août 2026</td>
-              <td>Provende croissance</td>
-              <td class="num">10 kg</td>
-              <td class="num">45 000 Ar</td>
-            </tr>
-            <tr>
-              <td class="mono">24 juil. 2026</td>
-              <td>Provende démarrage</td>
-              <td class="num">4 kg</td>
-              <td class="num">18 000 Ar</td>
-            </tr>
-            <tr>
-              <td class="mono">18 juil. 2026</td>
-              <td>Provende démarrage</td>
-              <td class="num">4 kg</td>
-              <td class="num">18 000 Ar</td>
+            <tr th:each="consommation : ${consommationJournalieres}">
+              <td class="mono" th:text="${#temporals.format(consommation.date, 'HH:mm')}"></td>
+              <td class="mono" th:text="${consommation.lot.nom}"></td>
+              <td class="mono" th:text="${consommation.typeNourriture.nom}"></td>
+              <td class="num" th:text="${consommation.quantite + ' ' + consommation.typeNourriture.unite.libelle}"></td>
             </tr>
           </tbody>
-          <tfoot>
-            <tr>
-              <td colspan="2" style="font-weight:600;padding:12px">Total</td>
-              <td class="num" style="font-weight:600;padding:12px">20 kg</td>
-              <td class="num" style="font-weight:600;padding:12px">103 800 Ar</td>
-            </tr>
-          </tfoot>
         </table>
       </div>
 
       <div class="card">
         <p class="card-title" style="margin-bottom:14px">Ajouter une saisie</p>
-        <div class="field"><label>Lot</label>
-          <select>
-            <option>Lot n°1 — Test</option>
-          </select>
-        </div>
-        <div class="field"><label>Date</label><input class="mono" value="13/08/2026"></div>
-        <div class="field"><label>Type de nourriture</label>
-          <select>
-            <option>Provende démarrage</option>
-            <option>Provende croissance</option>
-            <option>Provende développement</option>
-            <option>Salade</option>
-          </select>
-        </div>
-        <div class="field"><label>Quantité (kg)</label><input class="mono" placeholder="0,0"></div>
-        <div class="callout" style="margin-bottom:16px">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
-            stroke-linejoin="round">
-            <circle cx="12" cy="12" r="9" />
-            <path d="M12 8v5" />
-            <path d="M12 16h.01" />
-          </svg>
-          <div>Le coût est calculé automatiquement avec le prix actuel du type choisi, et la quantité est
-            retirée du
-            stock.</div>
-        </div>
-        <button class="btn btn-primary" style="width:100%;justify-content:center">Ajouter la saisie</button>
+
+        <form th:action="@{/consommation-journaliere/ajouter}" th:object="${ConsommationJournaliere}" method="post">
+
+          <div class="field">
+            <label>Lot</label>
+            <select th:field="*{lot}">
+              <option value="">-- Sélectionner un lot --</option>
+
+              <option th:each="lot : ${lots}" th:value="${lot.id}" th:text="${lot.nom}">
+              </option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label>Date</label>
+            <input class="mono" type="datetime-local" th:field="*{date}">
+          </div>
+
+          <div class="field">
+            <label>Type de nourriture</label>
+
+            <select th:field="*{typeNourriture}">
+              <option value="">-- Sélectionner une nourriture --</option>
+
+              <option th:each="typeNourriture : ${typeNourritures}" th:value="${typeNourriture.id}"
+                th:text="${typeNourriture.nom}">
+              </option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label>Quantité (kg ou tas)</label>
+            <input class="mono" type="number" step="0.01" th:field="*{quantite}" placeholder="0,0">
+          </div>
+
+          <div class="callout" style="margin-bottom:16px">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+              stroke-linejoin="round">
+
+              <circle cx="12" cy="12" r="9" />
+              <path d="M12 8v5" />
+              <path d="M12 16h.01" />
+            </svg>
+
+            <div>
+              Le coût est calculé automatiquement avec le prix actuel
+              du type choisi, et la quantité est retirée du stock.
+            </div>
+          </div>
+
+          <button class="btn btn-primary" type="submit" style="width:100%;justify-content:center">
+            Ajouter la saisie
+          </button>
+
+        </form>
       </div>
     </div>
 

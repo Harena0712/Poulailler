@@ -145,12 +145,12 @@
 
 ### 2.4 Controller — `ConsommationJournaliereController`
 
-- [ ] `GET /consommation-journaliere`
-  - Prend la liste des `consommationJournalieres`: [date, lot, type de nourriture, quantité, cout (a calculer)] que ceux d'aujourd'hui
+- [x] `GET /consommation-journaliere`
+  - Prend la liste des `consommationJournalieres`: [heure, lot, type de nourriture, quantité] que ceux d'aujourd'hui
   - Fait un liste de resumé par `consommationJournalieres`: [lot, qnt type de nourriture 1,  qnt type de nourriture 2,  qnt type de nourriture n, cout (a calculer)]  
   - Afficher dans `consommationJournalieres/liste.html`
 
-- [ ] `POST /consommationJournalieres/id/ajouter`
+- [x] `POST /consommation-journaliere/id/ajouter`
   - Prend le `consommationJournalieres` a ajouter et l'insert dans la base
   - Créer un `MouvementStock` a ajouter et l'insert dans la base
   - Mettre a jour le `StockNourriture` 
@@ -175,7 +175,7 @@
 ### 2.5 Page Thymeleaf
 
 - [ ] Création des pages pour les consommationJournalieress dans:
-  - [ ] `consommationJournalieres/liste.html`
+  - [x] `consommationJournalieres/liste.html`
   - [ ] `consommationJournalieres/detail.html`
 
 
