@@ -153,8 +153,6 @@
           </button>
         </div>
         <form id="form-modifier-vaccin" action="#" th:object="${VaccinTraitement}" method="post">
-          <!-- <div class="card"> -->
-
             <div class="field">
               <label>Lot</label>
               <select id="modal-lot" th:field="*{lot}">
@@ -210,7 +208,6 @@
               <textarea id="modal-notes" rows="2" th:field="*{notes}" placeholder="Optionnelle (Dosage, remarques...)"></textarea>
             </div>
             <button class="btn btn-primary" type="submit" style="width:100%;justify-content:center">Modifier</button>
-          <!-- </div> -->
         </form>
       </div>
     </div>

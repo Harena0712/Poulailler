@@ -84,17 +84,26 @@
         <div class="grid grid-2">
             <div class="card">
                 <p class="card-title" style="margin-bottom:14px">Informations générales</p>
-                <div class="field"><label>Nom du lot</label><input type="text" th:value="${lot.nom}"></div>
+                
                 <div class="field-row">
+                    <div class="field"><label>Nom du lot</label><input type="text" th:value="${lot.nom}"></div>
                     <div class="field">
                         <label>Date d'entrée</label>
                         <input type="date" class="mono" th:value="${#temporals.format(lot.dateDebut, 'yyyy-MM-dd')}">
                     </div>
+                </div>
+
+                <div class="field-row">
                     <div class="field">
                         <label>Effectif initial</label>
                         <input type="number" class="mono" th:value="${lot.effectifInitial}">
                     </div>
+                    <div class="field">
+                        <label>Effectif actuelle</label>
+                        <input type="number" class="mono" th:value="${lot.effectifActuel}">
+                    </div>
                 </div>
+
                 <div class="field"><label>Fournisseur / origine</label><input type="text"
                         placeholder="Ex. Direction de l'élevage" th:value="${lot.fournisseur}"></div>
                 <div class="field" style="margin-bottom:0"><label>Notes</label><textarea th:text="${lot.notes}"

@@ -262,35 +262,36 @@
 
 ### 4.2 Repository — `MortaliteRepository`, `CauseMortaliteRepository`
 
-- [ ] MortaliteRepository
-  - [ ] `MortaliteRepository extends JpaRepository<Mortalite, Integer>`
+- [x] MortaliteRepository
+  - [x] `MortaliteRepository extends JpaRepository<Mortalite, Integer>`
 
-- [ ] CauseMortaliteRepository
-  - [ ] `CauseMortaliteRepository extends JpaRepository<CauseMortalite, Integer>`
+- [x] CauseMortaliteRepository
+  - [x] `CauseMortaliteRepository extends JpaRepository<CauseMortalite, Integer>`
 
 ---
 
 ### 4.3 Service — `MortaliteService`, `CauseMortaliteService`
 
 - [ ] MortaliteService
-  - [ ] `Void save(Mortalite mortalite)` — inserer un mortalite dans la base de donnée
-  - [ ] `List<Mortalite> getAll()` — récupère toutes les mortalites
-  - [ ] `Mortalite getById(int id)` — récupère un mortalite 
-  - [ ] `Void delete(int id)` — supprimer un mortalite
-  - [ ] `int totalNbMort()` — somme des poussins mort de tout les lots
-  - [ ] `double tatuxMortalité()` —  taux de mortalité des poussins
+  - [x] `Void save(Mortalite mortalite)` — inserer un mortalite dans la base de donnée
+  - [x] `List<Mortalite> getAll()` — récupère toutes les mortalites
+  - [x] `Mortalite getById(int id)` — récupère un mortalite 
+  - [x] `Void delete(int id)` — supprimer un mortalite
+  - [x] `int totalNbMort()` — somme des poussins mort de tout les lots
+  - [x] `double tatuxMortalité()` —  taux de mortalité des poussins
 
-- [ ] LotService
-  - [ ] `int nbPoussinReste()` — nombre des poussins restant de tout les lots
+- [x] LotService
+  - [x] `int totalNbInitial()` — somme des poussins mort de tout les lots
+  - [x] `int nbPoussinReste()` — nombre des poussins restant de tout les lots
 
-- [ ] CauseMortaliteservice
-  - [ ] `List<CauseMortalite> getAll()` — récupère toutes les causeMortalites
+- [x] CauseMortaliteservice
+  - [x] `List<CauseMortalite> getAll()` — récupère toutes les causeMortalites
 
 ---
 
 ### 4.4 Controller — `MortaliteController`
 
-- [ ] `GET /mortalite`
+- [x] `GET /mortalite`
   - Prend la liste des `mortalite`: [date, lot, nombre, cause]
   - Prend la liste des `lot`, a utiliser dans le formulaire
   - Prend la liste des `mortalite`, a utiliser dans le formulaire
@@ -299,11 +300,11 @@
   - Prend le `nombre total des poussins restant`, a afficher 
   - Afficher dans `mortalite/liste.html`
 
-- [ ] `POST /mortalite/id/ajouter`
+- [x] `POST /ajouter`
   - Prend le `mortalite` a ajouter et l'insert dans la base
   - Reste dans `mortalite/liste.html`, la formulaire de modification est afficher par js
 
-- [ ] `POST /mortalite/id/modifier`
+- [x] `POST /mortalite/id/modifier`
   - Prend le `mortalite` a modifier puis le modifier et l'insert dans la base
   - Reste dans `mortalite/liste.html`, la formulaire de modification est afficher par js
 
@@ -316,7 +317,7 @@
 ### 4.5 Page Thymeleaf
 
 - [ ] Création des pages pour les lots dans:
-  - [ ] `mortalite/liste.html`
+  - [X] `mortalite/liste.html`
 
 
 ---
@@ -325,14 +326,14 @@
 
 ### 5.1 Modèle — `Vente`
 
-- [ ] Model `Vente` (id, idLot, date, quantiteVendue, poidsTotal, prixTotal, acheteur)
+- [x] Model `Vente` (id, idLot, date, quantiteVendue, poidsTotal, prixTotal, acheteur)
 
 ---
 
 ### 5.2 Repository — `VenteRepository`
 
-- [ ] VenteRepository
-  - [ ] `VenteRepository extends JpaRepository<Vente, Integer>`
+- [x] VenteRepository
+  - [x] `VenteRepository extends JpaRepository<Vente, Integer>`
 
 ---
 

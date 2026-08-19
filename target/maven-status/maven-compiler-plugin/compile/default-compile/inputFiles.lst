@@ -1,6 +1,7 @@
 /home/harena/Documents/Poulailler/src/main/java/com/famille/poussin/PoussinApplication.java
 /home/harena/Documents/Poulailler/src/main/java/com/famille/poussin/controller/ConsommationJournaliereController.java
 /home/harena/Documents/Poulailler/src/main/java/com/famille/poussin/controller/LotController.java
+/home/harena/Documents/Poulailler/src/main/java/com/famille/poussin/controller/MortaliteController.java
 /home/harena/Documents/Poulailler/src/main/java/com/famille/poussin/controller/VaccinTraitementController.java
 /home/harena/Documents/Poulailler/src/main/java/com/famille/poussin/dto/DetailConsommationTypeDTO.java
 /home/harena/Documents/Poulailler/src/main/java/com/famille/poussin/dto/ResumeConsommationDTO.java

@@ -21,6 +21,44 @@ function openSupprimerLot(nom){
   openModal('modal-supprimer-lot');
 }
 
+function openModifierMortalite(id){
+  if(!id) return;
+  fetch('/mortalite/' + id)
+    .then(function(res){ if(!res.ok) throw new Error('Network error'); return res.json(); })
+    .then(function(data){
+
+      var form = document.getElementById('form-modifier-mortalite');
+      if(form) {
+        // set form action to submit to the proper endpoint
+        form.setAttribute('action', '/mortalite/' + data.id + '/modifier');
+      }
+
+      var elLot = document.getElementById('modal-lot');
+      if(elLot && data.lot && data.lot.id) elLot.value = data.lot.id;
+
+      var elDate = document.getElementById('modal-date');
+      if(elDate && data.date){
+        elDate.value = data.date;
+      }
+
+      var elNombre = document.getElementById('modal-nombre');
+      if(elNombre) elNombre.value = data.nombre || '';
+
+      var elCause = document.getElementById('modal-cause');
+      if(elCause && data.cause && data.cause.id) elCause.value = data.cause.id;
+
+      var elNotes = document.getElementById('modal-notes');
+      if(elNotes) elNotes.value = data.notes || '';
+
+      openModal('modal-modifier-mortalite');
+    })
+    .catch(function(err){
+      console.error('Erreur fetch mortalite:', err);
+      openModal('modal-modifier-mortalite');
+    });
+}
+
+
 function openModifierVaccin(id){
   // fetch vaccinTraitement by id and prefill modal
   if(!id) return;

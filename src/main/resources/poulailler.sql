@@ -391,8 +391,11 @@ VALUES
 -- ============================================================
 
 INSERT INTO lot (nom, dateDebut, effectifInitial, effectifActuel, idStatut, prixAchat, fournisseur, notes) VALUES
-('Lot n°1', '2026-07-18', 59, 57, 1, 40000.00, "Direction de l'elevage", 'Premier lot, sert de référence pour évaluer la rentabilité.'),
-('Lot n°2', '2026-07-18', 59, 57, 1, 40000.00, "Direction de l'elevage", 'Premier lot, sert de référence pour évaluer la rentabilité.');
+('Lot n°1', '2026-07-18', 60, 59, 1, 40000.00, "Direction de l'elevage", 'Premier lot, sert de référence pour évaluer la rentabilité.'),
+('Lot n°2', '2026-07-18', 100, 100, 1, 40000.00, "Direction de l'elevage", 'Premier lot, sert de référence pour évaluer la rentabilité.');
+
+INSERT INTO mortalite (idLot, date, nombre, idCause, notes) VALUES
+(1, '2026-07-20', 1, 3, null);
 
 INSERT INTO consommationJournaliere (idLot, date, idTypeNourriture, quantite) VALUES 
 (1, '2026-07-19 07:30:00', 1, 2.00),

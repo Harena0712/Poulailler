@@ -25,8 +25,8 @@ public class ConsommationJournaliereController {
     @Autowired
     private LotService lotService;
 
-    @Autowired
-    private ObservationLotService observationLotService;
+    // @Autowired
+    // private ObservationLotService observationLotService;
 
     @GetMapping
     public ModelAndView liste() {
@@ -37,9 +37,9 @@ public class ConsommationJournaliereController {
         List<Lot> lots = lotService.getAll();
 
         ModelAndView mv = new ModelAndView("consommationJournalieres/liste");
+        mv.addObject("ConsommationJournaliere", new ConsommationJournaliere());
         mv.addObject("consommationJournalieres", consommationJournalieres);
         mv.addObject("typeNourritures", typeNourritures);
-        mv.addObject("ConsommationJournaliere", new ConsommationJournaliere());
         mv.addObject("lots", lots);
         mv.addObject("resumeConsommations", resumeConsommations);
         mv.addObject("activePage", "consommation");

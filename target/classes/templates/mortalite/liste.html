@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org" xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+  layout:decorate="~{layout}">
+
+<head>
+  <title>Mortalité</title>
+</head>
+
+<body>
+  <main layout:fragment="content">
+    <div class="page-head">
+      <p class="eyebrow">Suivi</p>
+      <div class="page-title-row">
+        <div>
+          <h1 class="page-title">Mortalité</h1>
+          <p class="page-desc">Nombre de poussins perdus, tous lots confondus, avec leur cause pour identifier ce qui
+            peut être évité.</p>
+        </div>
+      </div>
+      <hr class="rule">
+    </div>
+
+    <div class="alert alert-success" th:if="${succes}" th:text="${succes}"></div>
+    <div class="alert alert-error" th:if="${erreur}" th:text="${erreur}"></div>
+
+    <div class="grid grid-3" style="margin-bottom:24px">
+      <div class="card">
+        <p class="stat-label">Total pertes <span class="tag tag-neutral" style="margin-left:0">Tous lots</span></p>
+        <div class="stat-value"><span th:text="${totalNbMort}"></span><span class="stat-unit">poussins</span></div>
+      </div>
+      <div class="card">
+        <p class="stat-label">Taux de mortalité <span class="tag tag-neutral" style="margin-left:0">Tous lots</span></p>
+        <div class="stat-value"><span th:text="${#numbers.formatDecimal(tauxMortalite, 1, 2, 'POINT')}"></span><span
+            class="stat-unit">%</span></div>
+        <span class="stat-delta delta-flat">sur 59 poussins entrés au total</span>
+      </div>
+      <div class="card">
+        <p class="stat-label">Effectif restant <span class="tag tag-neutral" style="margin-left:0">Tous lots</span></p>
+        <div class="stat-value"><span th:text="${nbPoussinReste}"></span><span class="stat-unit">poussins</span></div>
+      </div>
+    </div>
+
+    <div class="grid grid-2-1">
+      <div class="card" style="padding:0">
+        <div style="padding:18px 20px 4px">
+          <p class="card-title">Registre des pertes — tous lots</p>
+        </div>
+        <table style="margin-top:8px">
+          <thead>
+            <tr>
+              <th>Date</th>
+              <th>Lot</th>
+              <th class="num">Nombre</th>
+              <th>Cause</th>
+            </tr>
+          </thead>
+          <tbody>
+
+            <tr th:if="${#lists.isEmpty(mortalites)}">
+              <td colspan="4" style="text-align:center;color:var(--ink-faint)">Aucune perte enregistrée pour l'instant.
+              </td>
+            </tr>
+            <tr th:each="mortalite : ${mortalites}" th:data-nom="${mortalite.id}"
+              onclick="openModifierMortalite(this.dataset.nom)">
+              <td class="mono" th:text="${#temporals.format(mortalite.date, 'dd MMM yyyy')}"></td>
+              <td class="mono" th:text="${mortalite.lot.nom}"></td>
+              <td class="num" th:text="${mortalite.nombre}"></td>
+              <td class="mono" th:text="${mortalite.cause.libelle}"></td>
+            </tr>
+            <tr>
+          </tbody>
+        </table>
+      </div>
+
+      <form th:action="@{/mortalite/ajouter}" th:object="${Mortalite}" method="post">
+        <div class="card">
+          <p class="card-title" style="margin-bottom:14px">Déclarer une perte</p>
+          <div class="field">
+            <label>Lot</label>
+            <select th:field="*{lot}">
+              <option value="">-- Sélectionner un lot --</option>
+
+              <option th:each="lot : ${lots}" th:value="${lot.id}" th:text="${lot.nom}"></option>
+            </select>
+          </div>
+          <div class="field">
+            <label>Date</label>
+            <input class="mono" type="datetime-local" th:field="*{date}">
+          </div>
+          <div class="field">
+            <label>Nombre de poussins</label>
+            <input class="mono" type="number" th:field="*{nombre}" placeholder="Ex. 1">
+          </div>
+          <div class="field">
+            <label>Cause</label>
+            <select th:field="*{cause}">
+              <option value="">-- Sélectionner une cause --</option>
+
+              <option th:each="cause : ${causeMortalites}" th:value="${cause.id}" th:text="${cause.libelle}"></option>
+            </select>
+          </div>
+          <div class="field" style="margin-bottom:16px">
+            <label>Notes</label><textarea rows="2" th:field="*{notes}" placeholder="Détails utiles..."></textarea>
+          </div>
+          <button class="btn btn-primary" style="width:100%;justify-content:center">Enregistrer la perte</button>
+        </div>
+      </form>
+    </div>
+
+    <div class="modal-overlay" id="modal-modifier-mortalite">
+      <div class="modal">
+        <div class="modal-head">
+          <div>
+            <p class="modal-title">Modification perte</p>
+            <p class="modal-sub">Modifier les information des pertes pour qu'elles soient a jour.</p>
+          </div>
+          <button class="modal-close" onclick="closeModal('modal-modifier-mortalite')" aria-label="Fermer">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+              stroke-linejoin="round">
+              <path d="M18 6 6 18" />
+              <path d="M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+
+        <form id="form-modifier-mortalite" action="#" th:object="${Mortalite}" method="post">
+          <div class="field">
+            <label>Lot</label>
+            <select id="modal-lot" th:field="*{lot}">
+              <option value="">-- Sélectionner un lot --</option>
+
+              <option th:each="lot : ${lots}" th:value="${lot.id}" th:text="${lot.nom}"></option>
+            </select>
+          </div>
+          <div class="field">
+            <label>Date</label>
+            <input id="modal-date" class="mono" type="datetime-local" th:field="*{date}">
+          </div>
+          <div class="field">
+            <label>Nombre de poussins</label>
+            <input id="modal-nombre" class="mono" type="number" th:field="*{nombre}" placeholder="Ex. 1">
+          </div>
+          <div class="field">
+            <label>Cause</label>
+            <select id="modal-cause" th:field="*{cause}">
+              <option value="">-- Sélectionner une cause --</option>
+
+              <option th:each="cause : ${causeMortalites}" th:value="${cause.id}" th:text="${cause.libelle}"></option>
+            </select>
+          </div>
+          <div class="field" style="margin-bottom:16px">
+            <label>Notes</label>
+            <textarea id="modal-notes" rows="2" th:field="*{notes}" placeholder="Détails utiles..."></textarea>
+          </div>
+          <button class="btn btn-primary" style="width:100%;justify-content:center">Modifier la perte</button>
+        </form>
+      </div>
+    </div>
+
+  </main>
+</body>
+
+</html>

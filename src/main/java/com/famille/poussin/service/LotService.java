@@ -5,9 +5,11 @@ import java.time.temporal.ChronoUnit;
 import java.util.List;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.context.annotation.Lazy;
 import org.springframework.stereotype.Service;
 
 import com.famille.poussin.model.Lot;
+import com.famille.poussin.model.Mortalite;
 import com.famille.poussin.repository.LotRepository;
 
 @Service
@@ -15,6 +17,10 @@ public class LotService {
 
     @Autowired
     private LotRepository repo;
+
+    @Autowired
+    @Lazy
+    private MortaliteService mortaliteService;
 
     public void save(Lot lot) {
         repo.save(lot);
@@ -33,6 +39,11 @@ public class LotService {
         repo.delete(lot);
     }
 
+    public Lot getByNom(String nom) {
+        return repo.findByNom(nom)
+                .orElseThrow(() -> new RuntimeException("Lot introuvable : " + nom));
+    }
+
     public double tauxSurvieLot(int id) {
         Lot lot = getById(id);
         double taux = ((double) lot.getEffectifActuel() / (double) lot.getEffectifInitial()) * 100;
@@ -43,6 +54,43 @@ public class LotService {
         LocalDateTime dateDebut = getById(id).getDateDebut();
         long jours = ChronoUnit.DAYS.between(dateDebut, LocalDateTime.now());
         return jours;
+    }
+
+    public int totalNbInitial() {
+        int nbInitial = 0;
+        List<Lot> lots = getAll();
+
+        for (Lot lot : lots) {
+            nbInitial += lot.getEffectifInitial();
+        }
+
+        return nbInitial;
+    }
+
+    public int nbPoussinReste() {
+        int nbReste = 0;
+        List<Lot> lots = getAll();
+
+        for (Lot lot : lots) {
+            nbReste += lot.getEffectifActuel();
+        }
+
+        return nbReste;
+    }
+
+    public void updateNbReste() {
+        List<Lot> lots = getAll();
+
+        for (Lot lot : lots) {
+            int nbMort= 0;
+            List<Mortalite> mortalites = mortaliteService.getAllByIdLot(lot);
+            for (Mortalite mortalite : mortalites) {
+                nbMort += mortalite.getNombre();
+            }
+            int effectifActuelle = lot.getEffectifInitial() - nbMort;
+            lot.setEffectifActuel(effectifActuelle);
+            save(lot);
+        }
     }
 
 }
