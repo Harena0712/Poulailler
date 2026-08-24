@@ -48,7 +48,7 @@
         </thead>
         <tbody>
           <tr th:if="${#lists.isEmpty(lots)}">
-            <td colspan="4" style="text-align:center;color:var(--ink-faint)">Aucun lot enregistré pour l'instant.
+            <td colspan="6" style="text-align:center;color:var(--ink-faint)">Aucun lot enregistré pour l'instant.
             </td>
           </tr>
           <tr th:each="lot : ${lots}" th:onclick="'window.location=\'' + @{/lots/{id}(id=${lot.id})} + '\''"
@@ -57,7 +57,13 @@
             <td class="mono" th:text="${#temporals.format(lot.dateDebut, 'dd MMM yyyy')}"></td>
             <td class="num" th:text="${lot.effectifInitial}"></td>
             <td class="num" th:text="${lot.effectifActuel}"></td>
-            <td><span class="tag tag-progress" th:text="${lot.statutLot.libelle}"></span></td>
+
+            <td th:switch="${lot.statutLot.libelle}">
+              <span class="tag tag-progress" th:case="'En cours'" th:text="${lot.statutLot.libelle}"></span>
+              <span class="tag tag-green" th:case="'Cloture'" th:text="${lot.statutLot.libelle}"></span>
+              <span class="tag" th:case="*" th:text="${lot.statutLot.libelle}"></span>
+            </td>
+
             <td class="num"
               th:text="${#numbers.formatDecimal(lot.prixAchat * lot.effectifInitial, 1, 'WHITESPACE', 2, 'POINT')} + ' Ar'">
             </td>
@@ -65,63 +71,6 @@
         </tbody>
       </table>
     </div>
-    <!-- 
-    <div class="section-head">
-      <h2>Lot n°1 — détail</h2>
-    </div>
-
-    <div class="grid grid-3" style="margin-bottom:20px">
-      <div class="card">
-        <p class="stat-label">Prix d'achat</p>
-        <div class="stat-value" style="font-size:20px">40 000<span class="stat-unit">Ar / poussin</span></div>
-      </div>
-      <div class="card">
-        <p class="stat-label">Taux de survie</p>
-        <div class="stat-value" style="font-size:20px">96,6<span class="stat-unit">%</span></div>
-      </div>
-      <div class="card">
-        <p class="stat-label">Âge</p>
-        <div class="stat-value" style="font-size:20px">26<span class="stat-unit">jours</span></div>
-      </div>
-    </div>
-
-    <div class="grid grid-2">
-      <div class="card">
-        <p class="card-title" style="margin-bottom:14px">Informations générales</p>
-        <div class="field"><label>Nom du lot</label><input value="Lot n°1 — Test"></div>
-        <div class="field-row">
-          <div class="field"><label>Date d'entrée</label><input class="mono" value="18/07/2026"></div>
-          <div class="field"><label>Effectif initial</label><input class="mono" value="59"></div>
-        </div>
-        <div class="field"><label>Fournisseur / origine</label><input placeholder="Ex. Direction de l'élevage"></div>
-        <div class="field" style="margin-bottom:0"><label>Notes</label><textarea
-            rows="2">Premier lot, sert de référence pour évaluer la rentabilité avant d'agrandir l'élevage.</textarea>
-        </div>
-      </div>
-      <div class="card">
-        <p class="card-title" style="margin-bottom:14px">Jalons</p>
-        <table>
-          <tbody>
-            <tr>
-              <td class="mono" style="width:110px">18 juil.</td>
-              <td>Entrée du lot — 59 poussins</td>
-            </tr>
-            <tr>
-              <td class="mono">22 juil.</td>
-              <td>Premières plumes observées</td>
-            </tr>
-            <tr>
-              <td class="mono">01 août</td>
-              <td>Passage en provende croissance</td>
-            </tr>
-            <tr>
-              <td class="mono">18 août</td>
-              <td><span class="tag tag-rust">À venir</span> Vaccination prévue</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-    </div> -->
 
 
     <div class="modal-overlay" id="modal-nouveau-lot">

@@ -41,7 +41,7 @@
     </div>
 
     <div class="grid grid-2-1">
-      <div class="card" style="padding:0">
+      <div class="card">
         <div style="padding:18px 20px 4px">
           <p class="card-title">Registre des pertes — tous lots</p>
         </div>
@@ -50,7 +50,7 @@
             <tr>
               <th>Date</th>
               <th>Lot</th>
-              <th class="num">Nombre</th>
+              <th>Nombre</th>
               <th>Cause</th>
             </tr>
           </thead>
@@ -64,7 +64,7 @@
               onclick="openModifierMortalite(this.dataset.nom)">
               <td class="mono" th:text="${#temporals.format(mortalite.date, 'dd MMM yyyy')}"></td>
               <td class="mono" th:text="${mortalite.lot.nom}"></td>
-              <td class="num" th:text="${mortalite.nombre}"></td>
+              <td class="mono" th:text="${mortalite.nombre}"></td>
               <td class="mono" th:text="${mortalite.cause.libelle}"></td>
             </tr>
             <tr>

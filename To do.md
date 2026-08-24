@@ -316,8 +316,8 @@
 
 ### 4.5 Page Thymeleaf
 
-- [ ] Création des pages pour les lots dans:
-  - [X] `mortalite/liste.html`
+- [x] Création des pages pour les lots dans:
+  - [x] `mortalite/liste.html`
 
 
 ---
@@ -340,23 +340,22 @@
 ### 5.3 Service — `VenteService`
 
 - [ ] VenteService
-  - [ ] `Void save(Vente vente)` — inserer un vente dans la base de donnée
-  - [ ] `List<Vente> getAll()` — récupère toutes les ventes
-  - [ ] `Vente getById(int id)` — récupère un vente 
-  - [ ] `Void delete(int id)` — supprimer un vente
-  - [ ] `int totalVendue()` — somme des poussins vendues de tout les lots
-  - [ ] `int totalVendue()` — somme des poussins vendues de tout les lots
-  - [ ] `double totalRevenu()` —  Somme des revenues total
+  - [x] `Void save(Vente vente)` — inserer un vente dans la base de donnée
+  - [x] `List<Vente> getAll()` — récupère toutes les ventes
+  - [x] `Vente getById(int id)` — récupère un vente 
+  - [x] `Void delete(int id)` — supprimer un vente
+  - [x] `int totalVendue()` — somme des poussins vendues de tout les lots
+  - [x] `double totalRevenu()` —  Somme des revenues total
   - [ ] `double prixVenteMoyenne()` —  prix de vente moyenne
 
-- [ ] LotService
-  - [ ] `int nbPoussinReste()` — nombre des poussins restant de tout les lots (pour afficher [nbVendue / nbRestant])
+- [x] LotService
+  - [x] `int nbPoussinReste()` — nombre des poussins restant de tout les lots (pour afficher [nbVendue / nbRestant])
 
 ---
 
 ### 5.4 Controller — `VenteController`
 
-- [ ] `GET /vente`
+- [x] `GET /vente`
   - Prend la liste des `vente`: [date, lot, nombre, prix]
   - Prend la liste des `lot`, a utiliser dans le formulaire
   - Prend le `nombre total des poussins vendues`, a afficher 
@@ -364,11 +363,11 @@
   - Prend le `prix de vente moyenne`, a afficher 
   - Afficher dans `vente/liste.html`
 
-- [ ] `POST /vente/id/ajouter`
+- [x] `POST /vente/ajouter`
   - Prend le `vente` a ajouter et l'insert dans la base
   - Reste dans `vente/liste.html`, la formulaire de modification est afficher par js
 
-- [ ] `POST /vente/id/modifier`
+- [x] `POST /vente/id/modifier`
   - Prend le `vente` a modifier puis le modifier et l'insert dans la base
   - Reste dans `vente/liste.html`, la formulaire de modification est afficher par js
 
@@ -380,8 +379,8 @@
 
 ### 5.5 Page Thymeleaf
 
-- [ ] Création de(s) page(s) pour le(s) vente(s) dans:
-  - [ ] `vente/liste.html`
+- [x] Création de(s) page(s) pour le(s) vente(s) dans:
+  - [x] `vente/liste.html`
 
 
 ---
@@ -398,17 +397,17 @@
 
 ### 6.3 Service — `CategorieNourritureService`, `StadeNourritureService`
 
-- [ ] CategorieNourritureService
-  - [ ] `Void save(CategorieNourriture categorieNourriture)` — inserer un CategorieNourriture dans la base de donnée
-  - [ ] `List<CategorieNourriture> getAll()` — récupère toutes les CategorieNourritures
-  - [ ] `CategorieNourriture getById(int id)` — récupère un CategorieNourriture 
-  - [ ] `Void delete(int id)` — supprimer un CategorieNourriture
+- [x] CategorieNourritureService
+  - [x] `Void save(CategorieNourriture categorieNourriture)` — inserer un CategorieNourriture dans la base de donnée
+  - [x] `List<CategorieNourriture> getAll()` — récupère toutes les CategorieNourritures
+  - [x] `CategorieNourriture getById(int id)` — récupère un CategorieNourriture 
+  - [x] `Void delete(int id)` — supprimer un CategorieNourriture
 
-- [ ] StadeNourritureService
-  - [ ] `Void save(StadeNourriture stadeNourriture)` — inserer un StadeNourriture dans la base de donnée
-  - [ ] `List<StadeNourriture> getAll()` — récupère toutes les StadeNourritures
-  - [ ] `StadeNourriture getById(int id)` — récupère un StadeNourriture 
-  - [ ] `Void delete(int id)` — supprimer un StadeNourriture (bouton iconne quand hover pour supprimer)
+- [x] StadeNourritureService
+  - [x] `Void save(StadeNourriture stadeNourriture)` — inserer un StadeNourriture dans la base de donnée
+  - [x] `List<StadeNourriture> getAll()` — récupère toutes les StadeNourritures
+  - [x] `StadeNourriture getById(int id)` — récupère un StadeNourriture 
+  - [x] `Void delete(int id)` — supprimer un StadeNourriture (bouton iconne quand hover pour supprimer)
 
 ---
 
@@ -668,3 +667,6 @@ somme des cout de tout les vaccins
 
 
 Reglage des statut, cause morttalité, ...
+
+
+Ajouter notif (info) sur le detail d'un lot si elle est cloturé

@@ -36,11 +36,22 @@
     <div class="alert alert-error" th:if="${erreur}" th:text="${erreur}"></div>
 
     <div class="grid grid-2-1">
-      <div class="card" style="padding:0">
-        <div style="padding:18px 20px 4px">
+      <div class="card">
+        <div class="empty-state" th:if="${#lists.isEmpty(ventes)}">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"
+            stroke-linejoin="round" style="width:34px;height:34px;margin-bottom:10px;opacity:.5">
+            <path d="M12 2 4 6v6c0 5 3.4 8.4 8 10 4.6-1.6 8-5 8-10V6l-8-4Z" />
+            <path d="M9 12l2 2 4-4" />
+          </svg>
+          <p style="margin:0 0 4px;color:var(--ink)">Aucune vaccin ou traitement pour l'instant</p>
+          <p style="margin:0">Aucun lots n'a reçu de vaccin ou traitement. Les vaccin et traitement apparaîtront ici, tous lots
+            confondus.</p>
+        </div>
+
+        <div style="padding:18px 20px 4px"  th:if="${!#lists.isEmpty(vaccinTraitements)}">
           <p class="card-title">Historique</p>
         </div>
-        <table style="margin-top:8px">
+        <table style="margin-top:8px"  th:if="${!#lists.isEmpty(vaccinTraitements)}">
           <thead>
             <tr>
               <th>Date</th>
@@ -51,11 +62,6 @@
             </tr>
           </thead>
           <tbody>
-            <tr th:if="${#lists.isEmpty(vaccinTraitements)}">
-              <td colspan="4" style="text-align:center;color:var(--ink-faint)">Aucun vaccin/traitement enregistré pour
-                l'instant.
-              </td>
-            </tr>
             <tr th:each="vaccin : ${vaccinTraitements}" th:data-nom="${vaccin.id}"
               onclick="openModifierVaccin(this.dataset.nom)">
               <td class="mono" th:text="${#temporals.format(vaccin.date, 'dd MMM yyyy')}"></td>
@@ -153,61 +159,61 @@
           </button>
         </div>
         <form id="form-modifier-vaccin" action="#" th:object="${VaccinTraitement}" method="post">
-            <div class="field">
-              <label>Lot</label>
-              <select id="modal-lot" th:field="*{lot}">
-                <option value="">-- Sélectionner un lot --</option>
+          <div class="field">
+            <label>Lot</label>
+            <select id="modal-lot" th:field="*{lot}">
+              <option value="">-- Sélectionner un lot --</option>
 
-                <option th:each="lot : ${lots}" th:value="${lot.id}" th:text="${lot.nom}">
+              <option th:each="lot : ${lots}" th:value="${lot.id}" th:text="${lot.nom}">
+              </option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label>Date</label>
+            <input id="modal-date" class="mono" type="datetime-local" th:field="*{date}">
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label>Type</label>
+              <select id="modal-type" th:field="*{typeVaccintraitement}">
+                <option value="">-- Sélectionner un type --</option>
+
+                <option th:each="vaccin : ${typeVaccintraitements}" th:value="${vaccin.id}" th:text="${vaccin.libelle}">
                 </option>
               </select>
             </div>
 
             <div class="field">
-              <label>Date</label>
-              <input id="modal-date" class="mono" type="datetime-local" th:field="*{date}">
+              <label>Produit</label>
+              <input id="modal-produit" type="text" th:field="*{produit}" placeholder="Optionnelle">
+            </div>
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label>Cout</label>
+              <input id="modal-cout" type="number" th:field="*{cout}" placeholder="50 000">
             </div>
 
-            <div class="field-row">
-              <div class="field">
-                <label>Type</label>
-                <select id="modal-type" th:field="*{typeVaccintraitement}">
-                  <option value="">-- Sélectionner un type --</option>
+            <div class="field">
+              <label>Statut</label>
+              <select id="modal-statut" th:field="*{statut}">
+                <option value="">-- Sélectionner un statut --</option>
 
-                  <option th:each="vaccin : ${typeVaccintraitements}" th:value="${vaccin.id}"
-                    th:text="${vaccin.libelle}">
-                  </option>
-                </select>
-              </div>
-
-              <div class="field">
-                <label>Produit</label>
-                <input id="modal-produit" type="text" th:field="*{produit}" placeholder="Optionnelle">
-              </div>
+                <option th:each="statut : ${statutVaccinTraitements}" th:value="${statut.id}"
+                  th:text="${statut.libelle}">
+                </option>
+              </select>
             </div>
-
-            <div class="field-row">
-              <div class="field">
-                <label>Cout</label>
-                <input id="modal-cout" type="number" th:field="*{cout}" placeholder="50 000">
-              </div>
-
-              <div class="field">
-                <label>Statut</label>
-                <select id="modal-statut" th:field="*{statut}">
-                  <option value="">-- Sélectionner un statut --</option>
-
-                  <option th:each="statut : ${statutVaccinTraitements}" th:value="${statut.id}"
-                    th:text="${statut.libelle}">
-                  </option>
-                </select>
-              </div>
-            </div>
-            <div class="field" style="margin-bottom:16px">
-              <label>Notes</label>
-              <textarea id="modal-notes" rows="2" th:field="*{notes}" placeholder="Optionnelle (Dosage, remarques...)"></textarea>
-            </div>
-            <button class="btn btn-primary" type="submit" style="width:100%;justify-content:center">Modifier</button>
+          </div>
+          <div class="field" style="margin-bottom:16px">
+            <label>Notes</label>
+            <textarea id="modal-notes" rows="2" th:field="*{notes}"
+              placeholder="Optionnelle (Dosage, remarques...)"></textarea>
+          </div>
+          <button class="btn btn-primary" type="submit" style="width:100%;justify-content:center">Modifier</button>
         </form>
       </div>
     </div>

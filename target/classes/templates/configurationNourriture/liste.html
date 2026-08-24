@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org" xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+  layout:decorate="~{layout}">
+
+<head>
+  <title>Pesée / Croissance</title>
+</head>
+
+<body>
+  <main layout:fragment="content">
+    <div class="page-head">
+      <p class="eyebrow">Réglages</p>
+      <div class="page-title-row">
+        <div>
+          <h1 class="page-title">Configuration nourriture</h1>
+          <p class="page-desc">Catégories, types de nourriture et historique des prix, au même endroit.</p>
+        </div>
+      </div>
+      <hr class="rule">
+    </div>
+
+    <div class="alert alert-success" th:if="${succes}" th:text="${succes}"></div>
+    <div class="alert alert-error" th:if="${erreur}" th:text="${erreur}"></div>
+
+    <div class="card" style="margin-bottom:24px">
+
+      <div class="card-head">
+        <div>
+          <p class="card-title">Catégories</p>
+          <p class="card-sub">Regroupent les types de nourriture par famille (ex. Provende, Complément).</p>
+        </div>
+      </div>
+
+      <div class="empty-state" th:if="${#lists.isEmpty(categorieNourritures)}">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"
+          stroke-linejoin="round" style="width:34px;height:34px;margin-bottom:10px;opacity:.5">
+          <line x1="4" y1="6" x2="20" y2="6" />
+          <circle cx="9" cy="6" r="2.1" />
+          <line x1="4" y1="12" x2="20" y2="12" />
+          <circle cx="16" cy="12" r="2.1" />
+          <line x1="4" y1="18" x2="20" y2="18" />
+          <circle cx="11" cy="18" r="2.1" />
+        </svg>
+        <p style="margin:0 0 4px;color:var(--ink)">Aucun categorie de nourriture enregistré pour
+          l'instant.</p>
+        <p style="margin:0">Aucun lots n'a reçu de vaccin ou traitement. Les vaccin et traitement apparaîtront ici, tous
+          lots
+          confondus.</p>
+      </div>
+
+      <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:16px"
+        th:if="${!#lists.isEmpty(categorieNourritures)}">
+
+        <div class="categorie-chip" th:each="categorieNourriture : ${categorieNourritures}">
+          <span th:text="${categorieNourriture.nom}"></span>
+          <button type="button" class="categorie-chip-action" title="Renommer"
+            th:data-id="${categorieNourriture.id}" data-open-modifier-categorie="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+              stroke-linejoin="round">
+              <path d="M12 20h9" />
+              <path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z" />
+            </svg>
+          </button>
+          <form th:action="@{/configuration-nourriture/{id}/supprimer(id=${categorieNourriture.id})}" method="post"
+            th:data-nom="${categorieNourriture.nom}"
+            style="display:inline-flex">
+            <button type="submit" class="categorie-chip-action categorie-chip-action-danger" title="Supprimer">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+                stroke-linejoin="round">
+                <path d="M3 6h18" />
+                <path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" />
+                <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6" />
+                <path d="M10 11v6" />
+                <path d="M14 11v6" />
+              </svg>
+            </button>
+          </form>
+        </div>
+
+        <button type="button" class="categorie-chip categorie-chip-add" onclick="openModal('modal-nouvelle-categorie')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+            stroke-linejoin="round">
+            <path d="M12 5v14M5 12h14" />
+          </svg>
+          Nouvelle catégorie
+        </button>
+
+      </div>
+    </div>
+
+    <!-- ============================================================ -->
+    <!-- SECTION 2 — Types de nourriture                                -->
+    <!-- ============================================================ -->
+    <div class="page-title-row" style="margin:-6px 0 20px">
+      <p class="card-title" style="margin:0">Types de nourriture</p>
+      <button class="btn btn-primary" data-open-modal="modal-nouveau-type">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+          stroke-linejoin="round">
+          <path d="M12 5v14M5 12h14" />
+        </svg>
+        Nouveau type de nourriture
+      </button>
+    </div>
+
+    <div class="card" style="margin-bottom:28px">
+
+      <div class="empty-state" th:if="${#lists.isEmpty(typeNourrituresAvecPrix)}">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"
+          stroke-linejoin="round" style="width:34px;height:34px;margin-bottom:10px;opacity:.5">
+          <line x1="4" y1="6" x2="20" y2="6" />
+          <circle cx="9" cy="6" r="2.1" />
+          <line x1="4" y1="12" x2="20" y2="12" />
+          <circle cx="16" cy="12" r="2.1" />
+          <line x1="4" y1="18" x2="20" y2="18" />
+          <circle cx="11" cy="18" r="2.1" />
+        </svg>
+        <p style="margin:0 0 4px;color:var(--ink)">Aucun type de nourriture enregistré pour
+          l'instant.</p>
+        <p style="margin:0">Aucun lots n'a reçu de vaccin ou traitement. Les vaccin et traitement apparaîtront ici, tous
+          lots
+          confondus.</p>
+      </div>
+
+      <table th:if="${!#lists.isEmpty(typeNourrituresAvecPrix)}">
+        <thead>
+          <tr>
+            <th>Nom</th>
+            <th>Catégorie</th>
+            <th>Prix actuel</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr th:each="item : ${typeNourrituresAvecPrix}">
+            <td><strong th:text="${item.type.nom}"></strong></td>
+            <td th:switch="${item.type.categorie.nom}">
+              <span class="tag tag-progress" th:case="Provende" th:text="${item.type.categorie.nom}"></span>
+              <span class="tag tag-green" th:case="Complément" th:text="${item.type.categorie.nom}"></span>
+              <span class="tag" th:case="*" th:text="${item.type.categorie.nom}"></span>
+            </td>
+            <td
+              th:text="${item.prixActuel != null ? #numbers.formatDecimal(item.prixActuel, 1, 'WHITESPACE', 0, 'POINT') + ' Ar/' + item.type.unite.libelle : '—' + item.type.unite.libelle }">
+            </td>
+            <td>
+              <button class="btn btn-sm" th:data-id="${item.type.id}" data-open-modifier-type="true">Modifier</button>
+              <button class="btn btn-dangerSoft" th:data-id="${item.type.id}" th:data-name="${item.type.nom}" data-open-delete-type="true">Supprimer</button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- ============================================================ -->
+    <!-- SECTION 3 — Historique des prix                                -->
+    <!-- ============================================================ -->
+    <!-- <div class="card">
+      <div class="card-head">
+        <div>
+          <p class="card-title">Historique des prix<span th:if="${typeSelectionne != null}"
+              th:text="' — ' + ${typeSelectionne.nom}"></span></p>
+          <p class="card-sub">Le prix change d'un achat à l'autre ; l'historique garde chaque valeur.</p>
+        </div>
+      </div>
+      <table>
+        <thead>
+          <tr>
+            <th>Date d'effet</th>
+            <th class="num">Prix</th>
+            <th>Variation</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr th:if="${#lists.isEmpty(historiquePrix)}">
+            <td colspan="3" style="text-align:center;color:var(--ink-faint)">Sélectionnez un type de nourriture pour
+              voir son historique de prix.</td>
+          </tr>
+          <tr th:each="prix, iter : ${historiquePrix}">
+            <td class="mono" th:text="${#temporals.format(prix.dateEffet, 'dd MMMM yyyy')}">08 août 2026</td>
+            <td class="num"
+              th:text="${#numbers.formatDecimal(prix.prixkg, 1, 'WHITESPACE', 0, 'POINT')} + ' Ar/' + ${typeSelectionne.unite}">
+              3 800 Ar/kg</td>
+            <td>
+              <span class="tag tag-neutral" th:if="${iter.last}">Prix initial</span>
+              <span class="tag" th:unless="${iter.last}"
+                th:classappend="${prix.variation >= 0} ? 'tag-rust' : 'tag-green'"
+                th:text="${(prix.variation >= 0 ? '+' : '') + #numbers.formatDecimal(prix.variation, 1, 1, 'POINT')} + ' %'">−15,6
+                %</span>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div> -->
+
+    <!-- ============================================================ -->
+    <!-- MODAL — Modifier la catégorie                                   -->
+    <!-- ============================================================ -->
+    <div class="modal-overlay" id="modal-modifier-categorie">
+      <div class="modal modal-sm">
+        <div class="modal-head">
+          <div>
+            <p class="modal-title">Modifier la catégorie</p>
+          </div>
+          <button class="modal-close" data-close-modal="modal-modifier-categorie" aria-label="Fermer">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+              stroke-linejoin="round">
+              <path d="M18 6 6 18" />
+              <path d="M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+        <form id="form-modifier-categorie" th:object="${CategorieNourriture}" method="post">
+          <div class="field" style="margin-bottom:20px">
+            <label>Nouveau nom</label>
+            <input type="text" id="modal-nom" th:field="*{nom}" placeholder="Ex. Provende">
+          </div>
+          <div class="modal-actions">
+            <button type="button" class="btn" data-close-modal="modal-modifier-categorie">Annuler</button>
+            <button type="submit" class="btn btn-primary">Modifier</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+
+
+    <!-- ============================================================ -->
+    <!-- MODAL — Nouvelle catégorie                                      -->
+    <!-- ============================================================ -->
+    <div class="modal-overlay" id="modal-nouvelle-categorie">
+      <div class="modal modal-sm">
+        <div class="modal-head">
+          <div>
+            <p class="modal-title">Nouvelle catégorie</p>
+            <p class="modal-sub">Regroupe les types de nourriture par famille.</p>
+          </div>
+          <button class="modal-close" data-close-modal="modal-nouvelle-categorie" aria-label="Fermer">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+              stroke-linejoin="round">
+              <path d="M18 6 6 18" />
+              <path d="M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+        <form th:action="@{/configuration-nourriture/ajouter}" th:object="${nouvelleCategorie}" method="post">
+          <div class="field" style="margin-bottom:20px">
+            <label>Nom de la catégorie</label>
+            <input type="text" th:field="*{nom}" placeholder="Ex. Provende" autofocus>
+          </div>
+          <div class="modal-actions">
+            <button type="button" class="btn" data-close-modal="modal-nouvelle-categorie">Annuler</button>
+            <button type="submit" class="btn btn-primary">Créer</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- ============================================================ -->
+    <!-- MODAL — Nouveau type de nourriture                              -->
+    <!-- ============================================================ -->
+    <div class="modal-overlay" id="modal-nouveau-type">
+      <div class="modal">
+        <div class="modal-head">
+          <div>
+            <p class="modal-title">Nouveau type de nourriture</p>
+            <p class="modal-sub">Créer une nourriture à suivre, avec son prix de départ.</p>
+          </div>
+          <button class="modal-close" data-close-modal="modal-nouveau-type" aria-label="Fermer">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+              stroke-linejoin="round">
+              <path d="M18 6 6 18" />
+              <path d="M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+        <form th:action="@{/configuration-nourriture/type/ajouter}" th:object="${nouveauTypePrix}" method="post">
+          <div class="field">
+            <label>Nom</label>
+            <input type="text" name="typeNourriture.nom" placeholder="Ex. Provende ponte"
+              th:value="${nouveauTypePrix != null and nouveauTypePrix.typeNourriture != null ? nouveauTypePrix.typeNourriture.nom : ''}">
+          </div>
+          <div class="field">
+            <label>Catégorie</label>
+            <select name="typeNourriture.categorie.id">
+              <option value="0">-- Sélectionner une catégorie --</option>
+              <option th:each="categorie : ${categories}"
+                      th:value="${categorie.id}"
+                      th:text="${categorie.nom}"
+                      th:selected="${nouveauTypePrix != null and nouveauTypePrix.typeNourriture != null and nouveauTypePrix.typeNourriture.categorie != null and nouveauTypePrix.typeNourriture.categorie.id == categorie.id}">Provende</option>
+            </select>
+            <p class="field-hint">Une nouvelle catégorie peut être créée directement ci-dessus, sans quitter cette page.
+            </p>
+          </div>
+          <div class="field-row">
+            <div class="field">
+              <label>Unité</label>
+              <select name="typeNourriture.unite.id">
+                <option value="0">-- Sélectionner une unité --</option>
+                <option th:each="unite : ${unites}"
+                        th:value="${unite.id}"
+                        th:text="${unite.libelle}"
+                        th:selected="${nouveauTypePrix != null and nouveauTypePrix.typeNourriture != null and nouveauTypePrix.typeNourriture.unite != null and nouveauTypePrix.typeNourriture.unite.id == unite.id}">kg</option>
+              </select>
+            </div>
+            <div class="field">
+              <label>Prix de départ</label>
+              <input class="mono" type="number" step="0.01" name="prixNourriture.prixkg" placeholder="0 Ar"
+                th:value="${nouveauTypePrix != null and nouveauTypePrix.prixNourriture != null ? nouveauTypePrix.prixNourriture.prixkg : ''}">
+            </div>
+          </div>
+          <div class="modal-actions" style="margin-top:2px">
+            <button type="button" class="btn" data-close-modal="modal-nouveau-type">Annuler</button>
+            <button type="submit" class="btn btn-primary">Ajouter</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- ============================================================ -->
+    <!-- MODAL — Supprimer un type de nourriture                         -->
+    <!-- ============================================================ -->
+    <div class="modal-overlay" id="modal-supprimer-type">
+      <div class="modal">
+        <div class="modal-head">
+          <div>
+            <p class="modal-title">Supprimer le type de nourriture</p>
+            <p class="modal-sub" id="supprimer-type-nom">—</p>
+          </div>
+          <button class="modal-close" data-close-modal="modal-supprimer-type" aria-label="Fermer">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+              stroke-linejoin="round">
+              <path d="M18 6 6 18" />
+              <path d="M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+        <div class="callout rust" style="margin-bottom:20px">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+            stroke-linejoin="round">
+            <path d="M12 9v4" />
+            <path d="M12 16.5h.01" />
+            <path d="M10.3 3.9 2 18a2 2 0 0 0 1.7 3h16.6a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z" />
+          </svg>
+          <div>Le type de nourriture et son historique de prix seront définitivement supprimés.</div>
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="btn" data-close-modal="modal-supprimer-type">Annuler</button>
+          <form id="form-supprimer-type" method="post" style="display:inline-flex; margin:0;">
+            <button type="submit" class="btn"
+              style="background:var(--rust-deep);color:#fff;border-color:var(--rust-deep)">Supprimer</button>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============================================================ -->
+    <!-- MODAL — Modifier le prix                                        -->
+    <!-- ============================================================ -->
+    <div class="modal-overlay" id="modal-modifier-prix">
+      <div class="modal">
+        <div class="modal-head">
+          <div>
+            <p class="modal-title">Modifier le prix</p>
+            <p class="modal-sub" id="modifier-prix-nom">—</p>
+          </div>
+          <button class="modal-close" data-close-modal="modal-modifier-prix" aria-label="Fermer">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+              stroke-linejoin="round">
+              <path d="M18 6 6 18" />
+              <path d="M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+        <form id="form-modifier-prix" method="post">
+          <div class="field">
+            <label>Nom</label>
+            <input id="modifier-type-nom" name="nom" type="text" placeholder="Ex. Provende ponte">
+          </div>
+          <div class="field">
+            <label>Catégorie</label>
+            <select id="modifier-type-categorie" name="categorieId">
+              <option value="">-- Sélectionner --</option>
+              <option th:each="categorie : ${categories}" th:value="${categorie.id}" th:text="${categorie.nom}">Provende</option>
+            </select>
+          </div>
+          <div class="field-row">
+            <div class="field">
+              <label>Unité</label>
+              <select id="modifier-type-unite" name="uniteId">
+                <option value="">-- Sélectionner --</option>
+                <option th:each="unite : ${unites}" th:value="${unite.id}" th:text="${unite.libelle}">kg</option>
+              </select>
+            </div>
+            <div class="field">
+              <label>Prix</label>
+              <input id="modifier-type-prix" class="mono" type="number" step="0.01" name="prixkg" placeholder="Ex. 4 000">
+            </div>
+          </div>
+          <div class="field">
+            <label>Date d'effet</label>
+            <input id="modifier-type-date" class="mono" type="datetime-local" name="dateEffet">
+          </div>
+          <div class="modal-actions">
+            <button type="button" class="btn" data-close-modal="modal-modifier-prix">Annuler</button>
+            <button type="submit" class="btn btn-primary">Enregistrer les modifications</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+  </main>
+
+</body>
+
+</html>

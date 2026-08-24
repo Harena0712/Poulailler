@@ -1,10 +1,14 @@
 /home/harena/Documents/Poulailler/src/main/java/com/famille/poussin/PoussinApplication.java
+/home/harena/Documents/Poulailler/src/main/java/com/famille/poussin/controller/CategorieNourritureController.java
 /home/harena/Documents/Poulailler/src/main/java/com/famille/poussin/controller/ConsommationJournaliereController.java
 /home/harena/Documents/Poulailler/src/main/java/com/famille/poussin/controller/LotController.java
 /home/harena/Documents/Poulailler/src/main/java/com/famille/poussin/controller/MortaliteController.java
 /home/harena/Documents/Poulailler/src/main/java/com/famille/poussin/controller/VaccinTraitementController.java
+/home/harena/Documents/Poulailler/src/main/java/com/famille/poussin/controller/VenteController.java
 /home/harena/Documents/Poulailler/src/main/java/com/famille/poussin/dto/DetailConsommationTypeDTO.java
 /home/harena/Documents/Poulailler/src/main/java/com/famille/poussin/dto/ResumeConsommationDTO.java
+/home/harena/Documents/Poulailler/src/main/java/com/famille/poussin/dto/TypeNourritureAvecPrixDTO.java
+/home/harena/Documents/Poulailler/src/main/java/com/famille/poussin/dto/TypeNourriturePrixDTO.java
 /home/harena/Documents/Poulailler/src/main/java/com/famille/poussin/model/CategorieNourriture.java
 /home/harena/Documents/Poulailler/src/main/java/com/famille/poussin/model/CauseMortalite.java
 /home/harena/Documents/Poulailler/src/main/java/com/famille/poussin/model/ConsommationJournaliere.java

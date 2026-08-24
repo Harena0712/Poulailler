@@ -36,10 +36,21 @@ public class MortaliteService {
 
     public int totalNbMort() {
         int nbMort = 0;
-        List<Lot> lots = lotService.getAll();
+        List<Mortalite> mortalites = getAll();
 
-        for (Lot lot : lots) {
-            nbMort += lot.getEffectifInitial() - lot.getEffectifActuel();
+        for (Mortalite mortalite : mortalites) {
+            nbMort += mortalite.getNombre();
+        }
+
+        return nbMort;
+    }
+
+    public int nbMortLot(Lot lot) {
+        int nbMort = 0;
+        List<Mortalite> mortalites = getAllByIdLot(lot);
+
+        for (Mortalite mortalite : mortalites) {
+            nbMort += mortalite.getNombre();
         }
 
         return nbMort;
@@ -48,8 +59,8 @@ public class MortaliteService {
     public double tauxMortalite() {
         int nbMort = totalNbMort();
         int nbInitial = lotService.totalNbInitial();
-        
-        double tauxMortalite = ((double)nbMort / (double)nbInitial) * 100;
+
+        double tauxMortalite = ((double) nbMort / (double) nbInitial) * 100;
 
         return tauxMortalite;
     }
@@ -57,5 +68,5 @@ public class MortaliteService {
     public List<Mortalite> getAllByIdLot(Lot lot) {
         return repo.findByLot(lot);
     }
-    
+
 }

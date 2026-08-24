@@ -52,11 +52,24 @@
 
     <div class="grid grid-2-1">
       <div class="card" style="padding:0">
-        <div style="padding:18px 20px 4px">
+
+        <div class="empty-state" th:if="${#lists.isEmpty(consommationJournalieres)}">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"
+            stroke-linejoin="round" style="width:34px;height:34px;margin-bottom:10px;opacity:.5">
+            <path d="M4 10a8 5 0 0 0 16 0" />
+            <path d="M4 10a8 5 0 0 1 16 0" />
+            <path d="M4 10v3a8 5 0 0 0 16 0v-3" />
+          </svg>
+          <p style="margin:0 0 4px;color:var(--ink)">Aucune consommation pour l'instant</p>
+          <p style="margin:0">Aucun lots n'ont pas encore mangé aujourd'hui. Les consommation de tout les lots
+            confondus apparaîtront ici</p>
+        </div>
+
+        <div style="padding:18px 20px 4px" th:if="${!#lists.isEmpty(consommationJournalieres)}">
           <p class="card-title">Historique de consommation</p>
           <p class="card-sub"> Consommation d'aujourd'hui de tout les lots</p>
         </div>
-        <table style="margin-top:8px">
+        <table style="margin-top:8px" th:if="${!#lists.isEmpty(consommationJournalieres)}">
           <thead>
             <tr>
               <th>Date</th>
@@ -66,11 +79,6 @@
             </tr>
           </thead>
           <tbody>
-            <tr th:if="${#lists.isEmpty(consommationJournalieres)}">
-              <td colspan="4" style="text-align:center;color:var(--ink-faint)">Aucune Consommation enregistrée pour
-                l'instant.
-              </td>
-            </tr>
             <tr th:each="consommation : ${consommationJournalieres}">
               <td class="mono" th:text="${#temporals.format(consommation.date, 'HH:mm')}"></td>
               <td class="mono" th:text="${consommation.lot.nom}"></td>

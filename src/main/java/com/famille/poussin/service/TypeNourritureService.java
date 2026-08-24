@@ -5,6 +5,7 @@ import java.util.List;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
+import com.famille.poussin.model.CategorieNourriture;
 import com.famille.poussin.model.TypeNourriture;
 import com.famille.poussin.repository.TypeNourritureRepository;
 
@@ -13,6 +14,9 @@ public class TypeNourritureService {
 
     @Autowired
     private TypeNourritureRepository repo;
+
+    @Autowired
+    private CategorieNourritureService categorieNourritureService;
 
     public void save(TypeNourriture TypeNourriture) {
         repo.save(TypeNourriture);

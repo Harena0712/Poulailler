@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org" xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+  layout:decorate="~{layout}">
+
+<head>
+  <title>Vente</title>
+</head>
+
+<body>
+  <main layout:fragment="content">
+    <div class="page-head">
+      <p class="eyebrow">Suivi</p>
+      <div class="page-title-row">
+        <div>
+          <h1 class="page-title">Ventes</h1>
+          <p class="page-desc">Poussins ou poulets vendus, tous lots confondus — la contrepartie des coûts pour
+            calculer la rentabilité.</p>
+        </div>
+      </div>
+      <hr class="rule">
+    </div>
+
+    <div class="alert alert-success" th:if="${succes}" th:text="${succes}"></div>
+    <div class="alert alert-error" th:if="${erreur}" th:text="${erreur}"></div>
+
+    <div class="grid grid-3" style="margin-bottom:24px">
+      <div class="card">
+        <p class="stat-label">Poussins vendus <span class="tag tag-neutral" style="margin-left:0">Tous lots</span></p>
+        <div class="stat-value"><span th:text="${totalVendue}"></span><span class="stat-unit">Poussins</span></div>
+      </div>
+      <div class="card">
+        <p class="stat-label">Revenu total <span class="tag tag-neutral" style="margin-left:0">Tous lots</span></p>
+        <div class="stat-value"><span
+            th:text="${#numbers.formatDecimal(totalRevenu, 1, 'WHITESPACE', 2, 'POINT')}"></span><span
+            class="stat-unit">Ar</span></div>
+      </div>
+      <div class="card">
+        <p class="stat-label">Prix de vente moyen</p>
+        <div class="stat-value">—</div>
+      </div>
+    </div>
+
+    <div class="grid grid-2-1">
+      <div class="card">
+        <div class="empty-state" th:if="${#lists.isEmpty(ventes)}">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"
+            stroke-linejoin="round" style="width:34px;height:34px;margin-bottom:10px;opacity:.5">
+            <path d="M3 12 12 3l9 9" />
+            <path d="M5 10v10h14V10" />
+            <path d="M9 20v-6h6v6" />
+          </svg>
+          <p style="margin:0 0 4px;color:var(--ink)">Aucune vente pour l'instant</p>
+          <p style="margin:0">Tous les lots sont encore en croissance. Les ventes apparaîtront ici, tous lots
+            confondus, dès la première transaction.</p>
+        </div>
+
+        <div style="padding:18px 20px 4px" th:if="${!#lists.isEmpty(ventes)}">
+          <p class="card-title">Historique des ventes</p>
+        </div>
+        <table style="margin-top:8px" th:if="${!#lists.isEmpty(ventes)}">
+          <thead>
+            <tr>
+              <th>Date</th>
+              <th>Lot</th>
+              <th>Quantité</th>
+              <th>Prix total</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr th:each="vente : ${ventes}" th:data-nom="${vente.id}" onclick="openModifierVente(this.dataset.nom)">
+              <td class="mono" th:text="${#temporals.format(vente.date, 'dd MMM yyyy')}"></td>
+              <td class="mono" th:text="${vente.lot.nom}"></td>
+              <td class="mono" th:text="${vente.quantiteVendue}"></td>
+              <td class="mono"
+                th:text="${#numbers.formatDecimal(vente.prixTotal * vente.quantiteVendue, 1, 'WHITESPACE', 2, 'POINT')} + ' ' + Ar"></td>
+            </tr>
+            <tr>
+          </tbody>
+        </table>
+      </div>
+
+      <form th:action="@{/ventes/ajouter}" th:object="${Vente}" method="post">
+        <div class="card">
+          <p class="card-title" style="margin-bottom:14px">Enregistrer une vente</p>
+          <div class="field">
+            <label>Lot</label>
+            <select th:field="*{lot}">
+              <option value="">-- Sélectionner un lot --</option>
+
+              <option th:each="lot : ${lots}" th:value="${lot.id}" th:text="${lot.nom}"></option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label>Date</label>
+            <input class="mono" type="datetime-local" th:field="*{date}">
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label>Quantité vendue</label>
+              <input class="mono" type="number" th:field="*{quantiteVendue}" placeholder="Ex. 10">
+            </div>
+
+            <div class="field">
+              <label>Poids par poussin (kg)</label>
+              <input class="mono" type="number" th:field="*{poidsTotal}" placeholder="0,0">
+            </div>
+          </div>
+
+          <div class="field">
+            <label>Prix par poussin (Ar)</label>
+            <input class="mono" type="number" th:field="*{prixTotal}" placeholder="0 Ar">
+          </div>
+
+          <div class="field" style="margin-bottom:16px">
+            <label>Acheteur</label>
+            <input placeholder="Optionnel" type="text" th:field="*{acheteur}">
+          </div>
+
+          <button class="btn btn-primary" type="submit" style="width:100%;justify-content:center">Enregistrer la
+            vente</button>
+        </div>
+      </form>
+    </div>
+
+
+    <div class="modal-overlay" id="modal-modifier-vente">
+      <div class="modal">
+        <div class="modal-head">
+          <div>
+            <p class="modal-title">Modification perte</p>
+            <p class="modal-sub">Modifier les information des pertes pour qu'elles soient a jour.</p>
+          </div>
+          <button class="modal-close" onclick="closeModal('modal-modifier-vente')" aria-label="Fermer">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+              stroke-linejoin="round">
+              <path d="M18 6 6 18" />
+              <path d="M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+
+        <form id="form-modifier-vente" action="#" th:object="${Vente}" method="post">
+          <div class="field">
+            <label>Lot</label>
+            <select id="modal-lot" th:field="*{lot}">
+              <option value="">-- Sélectionner un lot --</option>
+
+              <option th:each="lot : ${lots}" th:value="${lot.id}" th:text="${lot.nom}"></option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label>Date</label>
+            <input id="modal-date" class="mono" type="datetime-local" th:field="*{date}">
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label>Quantité vendue</label>
+              <input id="modal-quantite" class="mono" type="number" th:field="*{quantiteVendue}" placeholder="Ex. 10">
+            </div>
+
+            <div class="field">
+              <label>Poids par poussin (kg)</label>
+              <input  id="modal-poids" lass="mono" type="number" th:field="*{poidsTotal}" placeholder="0,0">
+            </div>
+          </div>
+
+          <div class="field">
+            <label>Prix par poussin (Ar)</label>
+            <input id="modal-prix" class="mono" type="number" th:field="*{prixTotal}" placeholder="0 Ar">
+          </div>
+
+          <div class="field" style="margin-bottom:16px">
+            <label>Acheteur</label>
+            <input id="modal-acheteur" placeholder="Optionnel" type="text" th:field="*{acheteur}">
+          </div>
+
+          <button class="btn btn-primary" type="submit" style="width:100%;justify-content:center">Modifier la
+            vente</button>
+        </form>
+      </div>
+    </div>
+
+
+  </main>
+</body>
+
+</html>

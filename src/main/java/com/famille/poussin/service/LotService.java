@@ -46,7 +46,9 @@ public class LotService {
 
     public double tauxSurvieLot(int id) {
         Lot lot = getById(id);
-        double taux = ((double) lot.getEffectifActuel() / (double) lot.getEffectifInitial()) * 100;
+        int nbMort = mortaliteService.nbMortLot(lot);
+
+        double taux = (((double) lot.getEffectifInitial() - nbMort) / (double) lot.getEffectifInitial()) * 100;
         return taux;
     }
 

@@ -258,6 +258,16 @@ h1.page-title{
   color: #fff;
   border-color: var(--rust);
 }
+.btn-dangerSoft{
+  background: #fff;
+  color: var(--rust);
+  border-color: var(--rust);
+}
+.btn-dangerSoft:hover{
+  background: var(--rust);
+  color: #fff;
+  border-color: var(--rust);
+}
 .btn-danger:hover{ background: var(--rust-deep); border-color: var(--rust-deep); }
 .btn svg{ width: 14px; height: 14px; }
 .btn-sm{ padding: 7px 13px; font-size: 12.3px; }
@@ -629,4 +639,89 @@ legend{
 
 @media (max-width: 560px){
   .field-row{ grid-template-columns: 1fr; }
+}
+
+
+
+/* Catégories — chips compactes (page Configuration nourriture) */
+
+.categorie-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 8px 7px 16px;
+  border-radius: 999px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  font-size: 12.8px;
+  font-weight: 500;
+  color: var(--ink);
+  transition: border-color .15s ease, background .15s ease;
+}
+
+.categorie-chip:hover {
+  border-color: var(--accent);
+}
+
+.categorie-chip-count {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 11px;
+  color: var(--ink-faint);
+  background: var(--card);
+  border-radius: 999px;
+  padding: 1px 7px;
+}
+
+.categorie-chip-action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: none;
+  background: transparent;
+  color: var(--ink-faint);
+  cursor: pointer;
+  padding: 0;
+  transition: background .15s ease, color .15s ease;
+}
+
+.categorie-chip-action svg {
+  width: 13px;
+  height: 13px;
+}
+
+.categorie-chip-action:hover {
+  background: var(--card);
+  color: var(--ink);
+}
+
+.categorie-chip-action-danger:hover {
+  background: #f4e3e2;
+  color: #b3413c;
+}
+
+.categorie-chip-add {
+  cursor: pointer;
+  border-style: dashed;
+  color: var(--ink-soft);
+  padding: 7px 16px;
+}
+
+.categorie-chip-add svg {
+  width: 14px;
+  height: 14px;
+}
+
+.categorie-chip-add:hover {
+  border-style: solid;
+  border-color: var(--accent);
+  color: var(--accent-deep);
+  background: var(--card);
+}
+
+/* Modal plus compacte, pour les formulaires courts (1 champ) */
+.modal-sm {
+  max-width: 380px;
 }
