@@ -127,7 +127,7 @@
             <th>Nom</th>
             <th>Catégorie</th>
             <th>Prix actuel</th>
-            <th>Action</th>
+            <th style="text-align:center;">Action</th>
           </tr>
         </thead>
         <tbody>
@@ -141,7 +141,7 @@
             <td
               th:text="${item.prixActuel != null ? #numbers.formatDecimal(item.prixActuel, 1, 'WHITESPACE', 0, 'POINT') + ' Ar/' + item.type.unite.libelle : '—' + item.type.unite.libelle }">
             </td>
-            <td>
+            <td style="text-align:center;">
               <button class="btn btn-sm" th:data-id="${item.type.id}" data-open-modifier-type="true">Modifier</button>
               <button class="btn btn-dangerSoft" th:data-id="${item.type.id}" th:data-name="${item.type.nom}" data-open-delete-type="true">Supprimer</button>
             </td>
@@ -153,17 +153,17 @@
     <!-- ============================================================ -->
     <!-- SECTION 3 — Historique des prix                                -->
     <!-- ============================================================ -->
-    <!-- <div class="card">
+    <div class="card">
       <div class="card-head">
         <div>
-          <p class="card-title">Historique des prix<span th:if="${typeSelectionne != null}"
-              th:text="' — ' + ${typeSelectionne.nom}"></span></p>
+          <p class="card-title">Historique des prix — tous les types</p>
           <p class="card-sub">Le prix change d'un achat à l'autre ; l'historique garde chaque valeur.</p>
         </div>
       </div>
       <table>
         <thead>
           <tr>
+            <th>Type de nourriture</th>
             <th>Date d'effet</th>
             <th class="num">Prix</th>
             <th>Variation</th>
@@ -171,25 +171,28 @@
         </thead>
         <tbody>
           <tr th:if="${#lists.isEmpty(historiquePrix)}">
-            <td colspan="3" style="text-align:center;color:var(--ink-faint)">Sélectionnez un type de nourriture pour
-              voir son historique de prix.</td>
+            <td colspan="4" style="text-align:center;color:var(--ink-faint)">Aucun historique de prix enregistré.
+            </td>
           </tr>
-          <tr th:each="prix, iter : ${historiquePrix}">
-            <td class="mono" th:text="${#temporals.format(prix.dateEffet, 'dd MMMM yyyy')}">08 août 2026</td>
+          <tr th:each="prix : ${historiquePrix}">
+            <td th:text="${prix.nomTypeNourriture}">Provende croissance</td>
+            <td class="mono"
+              th:text="${prix.dateEffet != null ? #temporals.format(prix.dateEffet, 'dd MMMM yyyy') : '—'}">08 août 2026</td>
             <td class="num"
-              th:text="${#numbers.formatDecimal(prix.prixkg, 1, 'WHITESPACE', 0, 'POINT')} + ' Ar/' + ${typeSelectionne.unite}">
+              th:text="${prix.prixkg != null ? #numbers.formatDecimal(prix.prixkg, 1, 'WHITESPACE', 0, 'POINT') + ' Ar/' + prix.unite : 'Aucun prix'}">
               3 800 Ar/kg</td>
             <td>
-              <span class="tag tag-neutral" th:if="${iter.last}">Prix initial</span>
-              <span class="tag" th:unless="${iter.last}"
+              <span class="tag tag-neutral" th:if="${prix.prixInitial}">Prix initial</span>
+              <span class="tag" th:if="${!prix.prixInitial and prix.variation != null}"
                 th:classappend="${prix.variation >= 0} ? 'tag-rust' : 'tag-green'"
                 th:text="${(prix.variation >= 0 ? '+' : '') + #numbers.formatDecimal(prix.variation, 1, 1, 'POINT')} + ' %'">−15,6
                 %</span>
+              <span class="tag tag-neutral" th:if="${!prix.prixInitial and prix.variation == null}">Aucun prix</span>
             </td>
           </tr>
         </tbody>
       </table>
-    </div> -->
+    </div>
 
     <!-- ============================================================ -->
     <!-- MODAL — Modifier la catégorie                                   -->

@@ -22,4 +22,17 @@ public class StatutLotService {
         return repo.findByLibelle(libelle)
                 .orElseThrow(() -> new RuntimeException("StatutLot introuvable : " + libelle));
     }
+
+    public StatutLot getById(int id) {
+        return repo.findById(id)
+                .orElseThrow(() -> new RuntimeException("StatutLot introuvable pour l'id: " + id));
+    }
+
+    public void save(StatutLot statutLot) {
+        repo.save(statutLot);
+    }
+
+    public void delete(StatutLot statutLot) {
+        repo.delete(statutLot);
+    }
 }

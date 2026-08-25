@@ -56,7 +56,6 @@ public class MortaliteController {
 
         try {
             mortaliteService.save(mortalite);
-            lotService.updateNbReste();
 
             redirectAttributes.addFlashAttribute("succes", "Perte(s) enregistré avec succès.");
         } catch (Exception e) {
@@ -100,12 +99,26 @@ public class MortaliteController {
 
         try {
             mortaliteService.save(mortalite); 
-            lotService.updateNbReste();
             
             redirectAttributes.addFlashAttribute("succes", "Perte modifiée avec succès.");
         } catch (Exception e) {
             redirectAttributes.addFlashAttribute("erreur",
                     "Impossible de modifier la perte. Vérifie les informations saisies et réessaie.");
+        }
+
+        return "redirect:/mortalite";
+    }
+
+    @PostMapping("/{id}/supprimer")
+    public String supprimer(@PathVariable("id") int id, RedirectAttributes redirectAttributes) {
+        try {
+            Mortalite mortalite = mortaliteService.getById(id);
+            mortaliteService.delete(mortalite);
+
+            redirectAttributes.addFlashAttribute("succes", "Perte supprimée avec succès.");
+        } catch (Exception e) {
+            redirectAttributes.addFlashAttribute("erreur",
+                    "Impossible de supprimer la perte. Réessaie.");
         }
 
         return "redirect:/mortalite";

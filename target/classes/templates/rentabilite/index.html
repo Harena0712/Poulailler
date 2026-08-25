@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org" xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+  layout:decorate="~{layout}">
+
+<head>
+  <title>Pesée / Croissance</title>
+</head>
+
+<body>
+  <main layout:fragment="content">
+      <div class="page-head">
+        <p class="eyebrow">Rapports</p>
+        <div class="page-title-row">
+          <div>
+            <h1 class="page-title">Rentabilité</h1>
+            <p class="page-desc">Coût de nourriture face aux revenus des ventes, tous lots confondus, pour savoir si
+              l'élevage est bénéfique.</p>
+          </div>
+        </div>
+        <hr class="rule">
+      </div>
+
+      <div class="callout" style="margin-bottom:24px">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+          stroke-linejoin="round">
+          <circle cx="12" cy="12" r="9" />
+          <path d="M12 8v5" />
+          <path d="M12 16h.01" />
+        </svg>
+        <div><strong>Tous les lots sont encore en cours</strong> — aucune vente enregistrée. Les chiffres ci-dessous
+          montrent l'investissement cumulé sur l'ensemble des lots ; la marge sera calculable dès la première vente.
+        </div>
+      </div>
+
+      <div class="grid grid-4" style="margin-bottom:26px">
+        <div class="card">
+          <p class="stat-label">Achat des poussins <span class="tag tag-neutral" style="margin-left:0">Tous lots</span>
+          </p>
+          <div class="stat-value" style="font-size:21px"><span th:text="${achatPoussinsFmt}">0</span><span class="stat-unit">Ar</span></div>
+        </div>
+        <div class="card">
+          <p class="stat-label">Coût nourriture <span class="tag tag-neutral" style="margin-left:0">Tous lots</span></p>
+          <div class="stat-value" style="font-size:21px"><span th:text="${coutNourritureFmt}">0</span><span class="stat-unit">Ar</span></div>
+        </div>
+        <div class="card">
+          <p class="stat-label">Coût vaccin <span class="tag tag-neutral" style="margin-left:0">Tous
+              lots</span></p>
+          <div class="stat-value" style="font-size:21px"><span th:text="${coutVaccinFmt}">0</span><span class="stat-unit">Ar</span></div>
+        </div>
+        <div class="card">
+          <p class="stat-label">Coût par poussin restant <span class="tag tag-neutral" style="margin-left:0">Tous lots</span></p>
+          <div class="stat-value" style="font-size:21px"><span th:text="${coutParPoussinFmt}">0</span><span class="stat-unit">Ar</span></div>
+        </div>
+      </div>
+
+      <div class="grid grid-2-1">
+        <div class="card">
+          <p class="card-title" style="margin-bottom:14px">Répartition du coût nourriture — Tous les lots</p>
+          <table>
+            <thead>
+              <tr>
+                <th>Type</th>
+                <th class="num">Quantité</th>
+                <th class="num">Coût</th>
+                <th class="num">Part</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr th:each="r : ${repartition}">
+                <td th:text="${r.type}">Type</td>
+                <td class="num" th:text="${r.quantiteFmt}">0 kg</td>
+                <td class="num" th:text="${r.coutFmt}">0 Ar</td>
+                <td class="num" th:text="${r.partFmt}">0 %</td>
+              </tr>
+            </tbody>
+            <tfoot>
+              <tr>
+                <td style="font-weight:600;padding:12px">Total</td>
+                <td class="num" style="font-weight:600;padding:12px" th:text="${totalQuantiteFmt}">24 kg</td>
+                <td class="num" style="font-weight:600;padding:12px" th:text="${coutNourritureFmt}">103 800 Ar</td>
+                <td class="num" style="font-weight:600;padding:12px">100 %</td>
+              </tr>
+            </tfoot>
+          </table>
+        </div>
+
+        <div class="card">
+          <p class="card-title" style="margin-bottom:14px">Simulation — seuil de rentabilité</p>
+          <p class="field-hint" style="margin:0 0 14px">Estimez le prix de vente nécessaire pour couvrir les coûts,
+            avant la première vente réelle.</p>
+            <div class="field"><label>Prix de vente estimé (Ar / poussin)</label><input id="sim-price" class="mono" type="number" min="0"
+              placeholder="Ex. 45000"></div>
+            <div class="field" style="margin-bottom:18px"><label>Poussins vendables estimés</label><input id="sim-qty" class="mono" type="number" min="0"
+              th:value="${nbPoussinReste}"></div>
+            <input type="hidden" id="sim-total-investment" th:value="${totalInvestissement}" />
+          <div class="divider" style="margin:0 0 16px"></div>
+          <div style="display:flex;justify-content:space-between;font-size:13px;margin-bottom:8px"><span>Revenu
+              estimé</span><span id="sim-revenue" class="mono">— Ar</span></div>
+          <div style="display:flex;justify-content:space-between;font-size:13px;margin-bottom:8px">
+            <span>Investissement</span><span id="sim-investment" class="mono" th:text="${totalInvestissementFmt} + ' Ar'">0 Ar</span></div>
+          <div style="display:flex;justify-content:space-between;font-size:14px;font-weight:600"><span>Marge
+              estimée</span><span id="sim-margin" class="mono">— Ar</span></div>
+        </div>
+      </div>
+
+    </main>
+</body>
+
+</html>

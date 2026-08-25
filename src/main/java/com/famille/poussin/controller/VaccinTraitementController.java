@@ -117,4 +117,19 @@ public class VaccinTraitementController {
         return "redirect:/vaccin-traitement";
     }
 
+    @PostMapping("/{id}/supprimer")
+    public String supprimer(@PathVariable("id") int id, RedirectAttributes redirectAttributes) {
+        try {
+            VaccinTraitement vaccinTraitement = vaccinTraitementService.getById(id);
+            vaccinTraitementService.delete(vaccinTraitement);
+
+            redirectAttributes.addFlashAttribute("succes", "Vaccin/traitement supprimé avec succès.");
+        } catch (Exception e) {
+            redirectAttributes.addFlashAttribute("erreur",
+                    "Impossible de supprimer le vaccin/traitement. Réessaie.");
+        }
+
+        return "redirect:/vaccin-traitement";
+    }
+
 }

@@ -6,7 +6,6 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import com.famille.poussin.model.StatutVaccinTraitement;
-import com.famille.poussin.repository.StatutVaccinTraitementRepository;
 
 @Service
 public class StatutVaccinTraitementService {

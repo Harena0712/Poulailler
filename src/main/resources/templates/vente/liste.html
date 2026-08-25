@@ -64,15 +64,28 @@
               <th>Lot</th>
               <th>Quantité</th>
               <th>Prix total</th>
+              <th class="num">Actions</th>
             </tr>
           </thead>
           <tbody>
-            <tr th:each="vente : ${ventes}" th:data-nom="${vente.id}" onclick="openModifierVente(this.dataset.nom)">
+            <tr th:each="vente : ${ventes}">
               <td class="mono" th:text="${#temporals.format(vente.date, 'dd MMM yyyy')}"></td>
               <td class="mono" th:text="${vente.lot.nom}"></td>
               <td class="mono" th:text="${vente.quantiteVendue}"></td>
               <td class="mono"
                 th:text="${#numbers.formatDecimal(vente.prixTotal * vente.quantiteVendue, 1, 'WHITESPACE', 2, 'POINT')} + ' ' + Ar"></td>
+              <td class="num" style="padding-right:10px">
+                <button type="button" class="btn btn-sm" th:data-id="${vente.id}"
+                  th:data-date="${#temporals.format(vente.date, 'dd MMM yyyy')}" th:data-lot="${vente.lot.nom}"
+                  th:data-quantite="${vente.quantiteVendue + ' poussins'}" onclick="openModifierVente(this)">Modifier</button>
+                <button type="button" class="btn btn-dangerSoft btn-sm"
+                  th:data-id="${vente.id}"
+                  th:data-date="${#temporals.format(vente.date, 'dd MMM yyyy')}"
+                  th:data-lot="${vente.lot.nom}"
+                  th:data-quantite="${vente.quantiteVendue + ' poussins'}"
+                  data-open-delete-vente="true"
+                  onclick="openDeleteVente(this)">Supprimer</button>
+              </td>
             </tr>
             <tr>
           </tbody>
@@ -180,6 +193,41 @@
 
           <button class="btn btn-primary" type="submit" style="width:100%;justify-content:center">Modifier la
             vente</button>
+        </form>
+      </div>
+    </div>
+
+    <div class="modal-overlay" id="modal-supprimer-vente">
+      <div class="modal">
+        <div class="modal-head">
+          <div>
+            <p class="modal-title">Supprimer la vente</p>
+            <p class="modal-sub" id="supprimer-vente-nom">—</p>
+          </div>
+          <button class="modal-close" data-close-modal="modal-supprimer-vente" aria-label="Fermer">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+              stroke-linejoin="round">
+              <path d="M18 6 6 18" />
+              <path d="M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+
+        <div class="callout rust" style="margin-bottom:20px">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+            stroke-linejoin="round">
+            <path d="M12 9v4" />
+            <path d="M12 16.5h.01" />
+            <path d="M10.3 3.9 2 18a2 2 0 0 0 1.7 3h16.6a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z" />
+          </svg>
+          <div>Cette suppression est définitive et impacte les statistiques de vente du lot.</div>
+        </div>
+
+        <form id="form-supprimer-vente" method="post" action="#">
+          <div class="modal-actions">
+            <button type="button" class="btn" data-close-modal="modal-supprimer-vente">Annuler</button>
+            <button type="submit" class="btn" style="background:var(--rust-deep);color:#fff;border-color:var(--rust-deep)">Supprimer</button>
+          </div>
         </form>
       </div>
     </div>

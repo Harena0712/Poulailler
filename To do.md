@@ -158,6 +158,7 @@
 
 - [ ] `GET /consommation-journaliere/id`
   - Prend le `consommationJournalieres` par son id
+  - Affiche l'argent depenser par poussin, le totl des prix depenser (sakafo) du lot, et le nombre de poussins restant du lot
   - Afficher dans `consommationJournalieres/detail.html` avec filtre (date)
 
 - [ ] `POST /consommation-journaliere/id/modifier`
@@ -584,6 +585,7 @@
 
 - [ ] MouvementStockService
   - [ ] `double depenseTotalNourriture()` — somme de tout les depense de nourriture acheter
+  - [ ] `double argentDepenserPoussin()` — somme de tout les depense de nourriture acheter
 
 - [ ] VaccinTraitementService
   - [ ] `double depenseTotalVaccin()` — somme de tout les depense de vaccination faite
@@ -666,7 +668,60 @@ somme des cout de tout les vaccins
 
 
 
-Reglage des statut, cause morttalité, ...
+causeMortalite, unite, typeMouvementStock, typeVaccintraitement, statutVaccinTraitement, statutLot
 
 
 Ajouter notif (info) sur le detail d'un lot si elle est cloturé
+
+
+
+
+
+    <div class="section-head">
+      <h2>Activité récente</h2>
+      <a href="consommation.html" class="btn btn-sm">Tout voir</a>
+    </div>
+    <div class="card" style="padding:0">
+      <table>
+        <thead>
+          <tr>
+            <th>Date</th>
+            <th>Événement</th>
+            <th>Détail</th>
+            <th class="num">Montant</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="mono">08 août 2026</td>
+            <td>Achat provende</td>
+            <td>Provende croissance — 6 kg à 3 800 Ar/kg</td>
+            <td class="num">22 800 Ar</td>
+          </tr>
+          <tr>
+            <td class="mono">01 août 2026</td>
+            <td>Consommation</td>
+            <td>Provende croissance — 10 kg</td>
+            <td class="num">45 000 Ar</td>
+          </tr>
+          <tr>
+            <td class="mono">24 juil. 2026</td>
+            <td>Consommation</td>
+            <td>Provende démarrage — 4 kg</td>
+            <td class="num">18 000 Ar</td>
+          </tr>
+          <tr>
+            <td class="mono">22 juil. 2026</td>
+            <td><span class="tag tag-neutral">Observation</span></td>
+            <td>Les plumes commencent à pousser</td>
+            <td class="num">—</td>
+          </tr>
+          <tr>
+            <td class="mono">18 juil. 2026</td>
+            <td>Entrée du lot</td>
+            <td>Achat de 59 poussins à 40 000 Ar</td>
+            <td class="num">2 360 000 Ar</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>

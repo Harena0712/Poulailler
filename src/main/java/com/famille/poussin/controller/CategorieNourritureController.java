@@ -12,6 +12,7 @@ import org.springframework.format.annotation.DateTimeFormat;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.MediaType;
 import org.springframework.stereotype.Controller;
+import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.ModelAndView;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
@@ -48,6 +49,7 @@ public class CategorieNourritureController {
 
         ModelAndView mv = new ModelAndView("configurationNourriture/liste");
         mv.addObject("typeNourrituresAvecPrix", typeNourrituresAvecPrix);
+        mv.addObject("historiquePrix", prixNourritureService.getHistoriquePrixTousTypes());
         mv.addObject("typeNourritures", typeNourritures);
         mv.addObject("categorieNourritures", categorieNourritures);
         mv.addObject("categories", categorieNourritures);
@@ -86,10 +88,7 @@ public class CategorieNourritureController {
     @ResponseBody
     public Map<String, Object> getTypeNourritureById(@PathVariable("id") int id) {
         TypeNourriture type = typeNourritureService.getById(id);
-        PrixNourriture prixActuel = prixNourritureService.getPrixActuelsTousTypes().stream()
-                .filter(p -> p.getTypeNourriture() != null && p.getTypeNourriture().getId() == id)
-                .findFirst()
-                .orElse(null);
+        PrixNourriture prixActuel = prixNourritureService.getPrixActuelEntity(type);
 
         Map<String, Object> response = new HashMap<>();
         response.put("id", type.getId());
@@ -220,6 +219,7 @@ public class CategorieNourritureController {
     }
 
     @PostMapping("/type/{id}/modifier")
+    @Transactional
     public String modifierTypeAvecPrix(@PathVariable("id") Integer id,
             @RequestParam("nom") String nom,
             @RequestParam("categorieId") Integer categorieId,
@@ -234,16 +234,20 @@ public class CategorieNourritureController {
             type.setUnite(uniteService.getById(uniteId));
             typeNourritureService.save(type);
 
+            LocalDateTime nouvelleDateEffet = dateEffet != null ? dateEffet : LocalDateTime.now();
             PrixNourriture prixActuel = prixNourritureService.getPrixActuelEntity(type);
-            if (prixActuel != null) {
-                prixActuel.setPrixkg(prixkg);
-                prixActuel.setDateEffet(dateEffet != null ? dateEffet : LocalDateTime.now());
-                prixNourritureService.save(prixActuel);
-            } else {
+            boolean prixModifie = prixActuel == null
+                    || prixActuel.getPrixkg() == null
+                    || prixActuel.getPrixkg().compareTo(prixkg) != 0
+                    || !nouvelleDateEffet.equals(prixActuel.getDateEffet());
+
+            if (prixModifie) {
+                // Un changement de prix est un nouvel évènement : modifier une
+                // ligne existante réécrirait l'historique et fausserait les coûts passés.
                 PrixNourriture nouveauPrix = new PrixNourriture();
                 nouveauPrix.setTypeNourriture(type);
                 nouveauPrix.setPrixkg(prixkg);
-                nouveauPrix.setDateEffet(dateEffet != null ? dateEffet : LocalDateTime.now());
+                nouveauPrix.setDateEffet(nouvelleDateEffet);
                 prixNourritureService.save(nouveauPrix);
             }
 

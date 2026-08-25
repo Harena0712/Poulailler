@@ -4,6 +4,7 @@ import java.util.List;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import com.famille.poussin.model.*;
 import com.famille.poussin.repository.MortaliteRepository;
@@ -17,8 +18,10 @@ public class MortaliteService {
     @Autowired
     private LotService lotService;
 
+    @Transactional
     public void save(Mortalite Mortalite) {
         repo.save(Mortalite);
+        lotService.updateNbReste();
     }
 
     public List<Mortalite> getAll() {
@@ -30,8 +33,10 @@ public class MortaliteService {
                 .orElseThrow(() -> new RuntimeException("Mortalite introuvable pour l'id: " + id));
     }
 
+    @Transactional
     public void delete(Mortalite Mortalite) {
         repo.delete(Mortalite);
+        lotService.updateNbReste();
     }
 
     public int totalNbMort() {

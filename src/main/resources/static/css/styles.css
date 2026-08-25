@@ -301,10 +301,61 @@ h1.page-title{
 .btn-back:hover svg {
   transform: translateX(-2px);
 }
+
+/* ---------- navigation des paramètres métiers ---------- */
+
+.parametre-nav{
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 10px;
+  margin: 0 0 20px;
+}
+.parametre-nav-item{
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 76px;
+  padding: 13px 14px 13px 16px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: 0 1px 2px rgba(46,45,40,.025);
+  color: var(--ink);
+  transition: border-color .15s ease, background .15s ease, box-shadow .15s ease, transform .15s ease;
+}
+.parametre-nav-item:hover{
+  background: var(--bg-soft);
+  border-color: var(--accent);
+  box-shadow: var(--shadow-card);
+  transform: translateY(-1px);
+}
+.parametre-nav-item.active{
+  background: var(--accent-soft);
+  border-color: var(--accent);
+  color: var(--accent-deep);
+}
+.parametre-nav-copy{ min-width: 0; flex: 1; }
+.parametre-nav-title{
+  display: block;
+  font-size: 13.2px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+.parametre-nav-desc{
+  display: block;
+  margin-top: 3px;
+  color: var(--ink-soft);
+  font-size: 11.8px;
+  line-height: 1.35;
+}
+.parametre-nav-item.active .parametre-nav-desc{ color: var(--accent-deep); opacity: .8; }
+.parametre-nav-arrow{ width: 17px; height: 17px; flex: 0 0 auto; color: var(--ink-faint); }
+.parametre-nav-item.active .parametre-nav-arrow{ color: var(--accent-deep); }
 /* ---------- cards / grid ---------- */
 
 .grid{ display: grid; gap: 20px; }
 .grid-4{ grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+.grid-4-fixed{ grid-template-columns: repeat(4, 1fr); }
 .grid-3{ grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
 .grid-2{ grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); }
 .grid-2-1{ grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); }
@@ -320,6 +371,10 @@ h1.page-title{
   padding: 24px 26px;
   box-shadow: var(--shadow-card);
 }
+
+/* Ensure KPI cards have a consistent height so grid stays aligned */
+.fixed-card{ min-height: 120px; display: flex; flex-direction: column; justify-content: center; }
+.grid-4-fixed > .card{ align-self: stretch; }
 .card-head{
   display: flex;
   align-items: center;
@@ -327,6 +382,18 @@ h1.page-title{
   margin-bottom: 16px;
   gap: 12px;
 }
+.dashboard-list{ display: flex; flex-direction: column; gap: 2px; }
+.dashboard-list-row{ display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 0; border-top: 1px solid var(--border-soft); font-size: 12.8px; }
+.dashboard-list-row:first-child{ border-top: 0; padding-top: 0; }
+.food-cost-chart{ display: flex; align-items: center; gap: 24px; flex-wrap: wrap; }
+.food-cost-donut{ width: 140px; height: 140px; flex: 0 0 auto; }
+.food-cost-total{ fill: var(--ink); font-family: var(--font-mono); font-size: 15px; font-weight: 600; }
+.food-cost-label{ fill: var(--ink-faint); font-family: var(--font-mono); font-size: 10px; }
+.food-cost-legend{ display: flex; flex: 1; flex-direction: column; gap: 11px; min-width: 180px; }
+.food-cost-row{ display: flex; align-items: center; justify-content: space-between; gap: 12px; font-size: 12.8px; }
+.food-cost-name{ display: inline-flex; align-items: center; gap: 8px; min-width: 0; }
+.food-cost-dot{ width: 9px; height: 9px; flex: 0 0 auto; border-radius: 50%; }
+.food-cost-percent{ color: var(--ink-faint); }
 .card-title{
   font-size: 13.3px;
   font-weight: 600;
@@ -436,6 +503,55 @@ tfoot td{ border-top: 1px solid var(--border); border-bottom: none !important; }
 }
 .field-row{ display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
 .field-hint{ font-size: 11.5px; color: var(--ink-faint); margin-top: 6px; }
+
+/* ---------- détail d'un lot ---------- */
+
+.lot-details{
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0;
+  margin: 0;
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+}
+.lot-detail{ padding: 13px 15px; background: var(--surface); }
+.lot-detail:nth-child(odd){ border-right: 1px solid var(--border-soft); }
+.lot-detail:nth-child(n + 3){ border-top: 1px solid var(--border-soft); }
+.lot-detail-wide{ grid-column: 1 / -1; border-right: 0 !important; }
+.lot-detail dt{ margin: 0 0 3px; color: var(--ink-soft); font-size: 11.5px; font-weight: 500; }
+.lot-detail dd{ margin: 0; color: var(--ink); font-size: 13.4px; font-weight: 500; overflow-wrap: anywhere; }
+.lot-detail .lot-notes{ color: var(--ink-soft); font-weight: 400; white-space: pre-wrap; }
+.lot-detail-layout{
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(300px, .85fr);
+  align-items: stretch;
+  gap: 20px;
+}
+.lot-detail-card{ min-width: 0; }
+.lot-detail-layout table{ margin-top: 2px; }
+.jalon-section{ border-top: 1px solid var(--border-soft); padding: 13px 0; }
+.jalon-list{
+  max-height: 440px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding-right: 8px;
+  scrollbar-width: thin;
+  scrollbar-color: var(--border) transparent;
+}
+.jalon-list::-webkit-scrollbar{ width: 7px; }
+.jalon-list::-webkit-scrollbar-thumb{ background: var(--border); border-radius: 999px; }
+.jalon-list:focus{ outline: 2px solid var(--accent); outline-offset: 3px; border-radius: var(--radius-sm); }
+.jalon-section:first-of-type{ border-top: 0; padding-top: 0; }
+.jalon-section:last-child{ padding-bottom: 0; }
+.jalon-section-title{ margin: 0 0 8px; color: var(--accent-deep); font-size: 11px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; }
+.jalon-empty{ margin: 0; color: var(--ink-faint); font-size: 12.5px; }
+.jalon-entry{ padding: 8px 0; border-top: 1px solid var(--border-soft); }
+.jalon-entry + .jalon-entry{ margin-top: 1px; }
+.jalon-date{ display: block; color: var(--ink-faint); font-size: 11.2px; }
+.jalon-entry-head{ display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; margin-top: 2px; }
+.jalon-text{ margin: 2px 0 0; color: var(--ink); font-size: 13px; font-weight: 500; overflow-wrap: anywhere; }
+.jalon-meta{ margin: 1px 0 0; color: var(--ink-soft); font-size: 11.8px; }
 
 fieldset{ border: 0; padding: 0; margin: 0 0 22px; }
 legend{
@@ -550,6 +666,10 @@ legend{
 }
 .alert-error::before{ content: '\2716'; background: rgba(193,71,59,0.08); color: var(--rust-deep); }
 
+/* Simulation result colors */
+.sim-positive{ color: var(--green-deep); }
+.sim-negative{ color: var(--rust-deep); }
+
 .modal-overlay{
   display: none;
   position: fixed;
@@ -639,6 +759,14 @@ legend{
 
 @media (max-width: 560px){
   .field-row{ grid-template-columns: 1fr; }
+  .parametre-nav{ grid-template-columns: 1fr; }
+  .lot-details{ grid-template-columns: 1fr; }
+  .lot-detail{ border-right: 0 !important; border-top: 1px solid var(--border-soft); }
+  .lot-detail:first-child{ border-top: 0; }
+}
+
+@media (max-width: 680px){
+  .lot-detail-layout{ grid-template-columns: 1fr; }
 }
 
 

@@ -12,7 +12,7 @@
             <p class="eyebrow">Suivi</p>
             <div class="page-title-row">
                 <div>
-                    <h1 class="page-title" th:text="'Lots n°' + ${numLot} + ' — détail'"></h1>
+                    <h1 class="page-title" th:text="${lot.nom} + ' — détail'"></h1>
                     <p class="page-desc">Chaque lot regroupe un groupe de poussins entrés le même jour, pour comparer
                         leur
                         rentabilité.</p>
@@ -81,66 +81,58 @@
             </div>
         </div>
 
-        <div class="grid grid-2">
-            <div class="card">
-                <p class="card-title" style="margin-bottom:14px">Informations générales</p>
-                
-                <div class="field-row">
-                    <div class="field"><label>Nom du lot</label><input type="text" th:value="${lot.nom}"></div>
-                    <div class="field">
-                        <label>Date d'entrée</label>
-                        <input type="date" class="mono" th:value="${#temporals.format(lot.dateDebut, 'yyyy-MM-dd')}">
-                    </div>
+        <section class="lot-detail-layout" aria-label="Détails du lot">
+            <div class="card lot-detail-card">
+                <div class="card-head">
+                    <p class="card-title">Informations générales</p>
+                    <button type="button" class="btn btn-sm" onclick="openModifierLot()">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/>
+                        </svg>
+                        Modifier
+                    </button>
                 </div>
 
-                <div class="field-row">
-                    <div class="field">
-                        <label>Effectif initial</label>
-                        <input type="number" class="mono" th:value="${lot.effectifInitial}">
-                    </div>
-                    <div class="field">
-                        <label>Effectif actuelle</label>
-                        <input type="number" class="mono" th:value="${lot.effectifActuel}">
-                    </div>
-                </div>
-
-                <div class="field"><label>Fournisseur / origine</label><input type="text"
-                        placeholder="Ex. Direction de l'élevage" th:value="${lot.fournisseur}"></div>
-                <div class="field" style="margin-bottom:0"><label>Notes</label><textarea th:text="${lot.notes}"
-                        rows="2"></textarea>
-                </div>
+                <dl class="lot-details">
+                    <div class="lot-detail"><dt>Nom du lot</dt><dd th:text="${lot.nom}">Lot n°1</dd></div>
+                    <div class="lot-detail"><dt>Date d'entrée</dt><dd class="mono" th:text="${#temporals.format(lot.dateDebut, 'dd / MM / yyyy')}">18 / 07 / 2026</dd></div>
+                    <div class="lot-detail"><dt>Effectif initial</dt><dd class="mono" th:text="${lot.effectifInitial}">60</dd></div>
+                    <div class="lot-detail"><dt>Effectif actuel</dt><dd class="mono" th:text="${lot.effectifActuel}">59</dd></div>
+                    <div class="lot-detail lot-detail-wide"><dt>Fournisseur / origine</dt><dd th:text="${lot.fournisseur ?: 'Non renseigné'}">Direction de l'élevage</dd></div>
+                    <div class="lot-detail lot-detail-wide"><dt>Notes</dt><dd class="lot-notes" th:text="${lot.notes ?: 'Aucune note.'}">Notes du lot</dd></div>
+                </dl>
             </div>
-            <div class="card">
+            <div class="card lot-detail-card">
                 <p class="card-title" style="margin-bottom:14px">Jalons</p>
-                <table>
-                    <tbody>
-                        <tr th:if="${#lists.isEmpty(observationLots)}">
-                            <td colspan="4" style="text-align:center;color:var(--ink-faint)">Aucune Observation enregistré pour
-                                l'instant.
-                            </td>
-                        </tr>
-
-                        <tr th:each="observation : ${observationLots}">
-                            <td class="mono" style="width:130px"
-                                th:text="${#temporals.format(observation.date, 'dd MMM yyyy')}"></td>
-                            <td th:text="${observation.observation}"></td>
-                        </tr>
-                        <tr>
-                            <td class="mono">22 juil.</td>
-                            <td>Premières plumes observées</td>
-                        </tr>
-                        <tr>
-                            <td class="mono">01 août</td>
-                            <td>Passage en provende croissance</td>
-                        </tr>
-                        <tr>
-                            <td class="mono">18 août</td>
-                            <td><span class="tag tag-rust">À venir</span> Vaccination prévue</td>
-                        </tr>
-                    </tbody>
-                </table>
+                <div class="jalon-list" tabindex="0" aria-label="Historique des jalons du lot">
+                <div class="jalon-section">
+                    <p class="jalon-section-title">Observations</p>
+                    <p class="jalon-empty" th:if="${#lists.isEmpty(observationLots)}">Aucune observation enregistrée.</p>
+                    <div class="jalon-entry" th:each="observation : ${observationLots}">
+                        <time class="jalon-date mono" th:datetime="${#temporals.format(observation.date, 'yyyy-MM-dd''T''HH:mm')}" th:text="${#temporals.format(observation.date, 'dd MMM yyyy · HH:mm')}">18 août 2026 · 09:30</time>
+                        <p class="jalon-text" th:text="${observation.observation}">Observation</p>
+                    </div>
+                </div>
+                <div class="jalon-section">
+                    <p class="jalon-section-title">Vaccins et traitements</p>
+                    <p class="jalon-empty" th:if="${#lists.isEmpty(vaccinTraitements)}">Aucun vaccin ou traitement enregistré.</p>
+                    <div class="jalon-entry" th:each="vaccin : ${vaccinTraitements}">
+                        <time class="jalon-date mono" th:text="${#temporals.format(vaccin.date, 'dd MMM yyyy · HH:mm')}">18 août 2026 · 09:30</time>
+                        <div class="jalon-entry-head"><p class="jalon-text" th:text="${vaccin.produit}">Produit</p><span class="tag tag-accent" th:text="${vaccin.statut != null ? vaccin.statut.libelle : 'Sans statut'}">Planifié</span></div>
+                        <p class="jalon-meta" th:text="${vaccin.typeVaccintraitement != null ? vaccin.typeVaccintraitement.libelle : 'Type non renseigné'}">Vaccin</p>
+                    </div>
+                </div>
+                <div class="jalon-section">
+                    <p class="jalon-section-title">Ventes</p>
+                    <p class="jalon-empty" th:if="${#lists.isEmpty(ventesLot)}">Aucune vente enregistrée pour ce lot.</p>
+                    <div class="jalon-entry" th:each="vente : ${ventesLot}">
+                        <time class="jalon-date mono" th:text="${#temporals.format(vente.date, 'dd MMM yyyy · HH:mm')}">18 août 2026 · 09:30</time>
+                        <p class="jalon-text"><span th:text="${vente.quantiteVendue}">0</span> poussin(s) vendu(s)<span th:if="${vente.acheteur != null and !vente.acheteur.isBlank()}" th:text="${' · ' + vente.acheteur}"></span></p>
+                    </div>
+                </div>
+                </div>
             </div>
-        </div>
+        </section>
 
 
         <div class="modal-overlay" id="modal-supprimer-lot">
@@ -179,6 +171,34 @@
             </div>
         </div>
 
+        <div class="modal-overlay" id="modal-modifier-lot" aria-hidden="true">
+            <div class="modal">
+                <div class="modal-head">
+                    <div>
+                        <p class="modal-title">Modifier le lot</p>
+                        <p class="modal-sub">Mettez à jour les informations générales du lot.</p>
+                    </div>
+                    <button type="button" class="modal-close" onclick="closeModal('modal-modifier-lot')" aria-label="Fermer">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="M6 6l12 12"/></svg>
+                    </button>
+                </div>
+                <form id="form-modifier-lot" th:action="@{/lots/{id}/modifier(id=${lot.id})}" method="post">
+                    <div class="field"><label for="modifier-lot-nom">Nom du lot</label><input id="modifier-lot-nom" name="nom" type="text" maxlength="120" required th:value="${lot.nom}"></div>
+                    <div class="field-row">
+                        <div class="field"><label for="modifier-lot-date">Date d'entrée</label><input id="modifier-lot-date" name="dateDebut" type="date" required th:value="${#temporals.format(lot.dateDebut, 'yyyy-MM-dd')}"></div>
+                        <div class="field"><label for="modifier-lot-initial">Effectif initial</label><input id="modifier-lot-initial" name="effectifInitial" type="number" min="1" required th:value="${lot.effectifInitial}"></div>
+                    </div>
+                    <div class="field"><label for="modifier-lot-actuel">Effectif actuel</label><input id="modifier-lot-actuel" name="effectifActuel" type="number" min="0" required th:max="${lot.effectifInitial}" th:value="${lot.effectifActuel}"><p class="field-hint">Ne peut pas être supérieur à l'effectif initial.</p></div>
+                    <div class="field"><label for="modifier-lot-fournisseur">Fournisseur / origine</label><input id="modifier-lot-fournisseur" name="fournisseur" type="text" maxlength="150" th:value="${lot.fournisseur}" placeholder="Ex. Direction de l'élevage"></div>
+                    <div class="field" style="margin-bottom:20px"><label for="modifier-lot-notes">Notes</label><textarea id="modifier-lot-notes" name="notes" rows="3" maxlength="2000" placeholder="Détails utiles..." th:text="${lot.notes}"></textarea></div>
+                    <div class="modal-actions">
+                        <button type="button" class="btn" onclick="closeModal('modal-modifier-lot')">Annuler</button>
+                        <button type="submit" class="btn btn-primary">Enregistrer les modifications</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
         <div class="modal-overlay" id="modal-nouveau-observation">
             <div class="modal">
                 <div class="modal-head">
@@ -195,10 +215,15 @@
                     </button>
                 </div>
                 <form th:action="@{/lots/{id}/observation(id=${lot.id})}" method="post">
+                    <div class="field">
+                        <label for="observation-date">Date et heure</label>
+                        <input id="observation-date" name="date" type="datetime-local" required
+                            th:value="${#temporals.format(dateObservation, 'yyyy-MM-dd''T''HH:mm')}">
+                    </div>
                     <div class="field" style="margin-bottom:20px">
-                        <label>Observation</label>
+                        <label for="observation">Observation</label>
                         <textarea rows="2" name="observation" id="observation"
-                            placeholder="Détails utiles..."></textarea>
+                            placeholder="Détails utiles..." required></textarea>
                     </div>
                     <div class="modal-actions">
                         <button type="button" class="btn"

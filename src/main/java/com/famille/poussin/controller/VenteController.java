@@ -107,4 +107,20 @@ public class VenteController {
 
         return "redirect:/ventes";
     }
+
+    @PostMapping("/{id}/supprimer")
+    public String supprimer(@PathVariable("id") int id, RedirectAttributes redirectAttributes) {
+        try {
+            Vente vente = venteService.getById(id);
+            venteService.delete(vente);
+            venteService.updateInfoLot();
+
+            redirectAttributes.addFlashAttribute("succes", "Vente supprimée avec succès.");
+        } catch (Exception e) {
+            redirectAttributes.addFlashAttribute("erreur",
+                    "Impossible de supprimer la vente. Réessaie.");
+        }
+
+        return "redirect:/ventes";
+    }
 }

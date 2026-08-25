@@ -51,7 +51,7 @@
     </div>
 
     <div class="grid grid-2-1">
-      <div class="card" style="padding:0">
+      <div class="card">
 
         <div class="empty-state" th:if="${#lists.isEmpty(consommationJournalieres)}">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"
@@ -60,30 +60,52 @@
             <path d="M4 10a8 5 0 0 1 16 0" />
             <path d="M4 10v3a8 5 0 0 0 16 0v-3" />
           </svg>
-          <p style="margin:0 0 4px;color:var(--ink)">Aucune consommation pour l'instant</p>
+          <p style="margin:0 0 4px;color:var(--ink)">Aucune consommation pour ajourd'hui</p>
           <p style="margin:0">Aucun lots n'ont pas encore mangé aujourd'hui. Les consommation de tout les lots
             confondus apparaîtront ici</p>
         </div>
 
-        <div style="padding:18px 20px 4px" th:if="${!#lists.isEmpty(consommationJournalieres)}">
+        <div style="padding:18px 20px 4px; padding:0" th:if="${!#lists.isEmpty(consommationJournalieres)}">
           <p class="card-title">Historique de consommation</p>
           <p class="card-sub"> Consommation d'aujourd'hui de tout les lots</p>
         </div>
-        <table style="margin-top:8px" th:if="${!#lists.isEmpty(consommationJournalieres)}">
+        <table style="margin-top: 10px;" th:if="${!#lists.isEmpty(consommationJournalieres)}">
           <thead>
             <tr>
               <th>Date</th>
               <th>Lot</th>
               <th>Type de nourriture</th>
-              <th class="num">Quantité</th>
+              <th>Quantité</th>
+              <th class="num">Actions</th>
             </tr>
           </thead>
           <tbody>
-            <tr th:each="consommation : ${consommationJournalieres}">
+            <tr th:each="consommation : ${consommationJournalieres}"
+              th:data-id="${consommation.id}"
+              th:data-lot-id="${consommation.lot.id}"
+              th:data-date="${#temporals.format(consommation.date, 'yyyy-MM-dd''T''HH:mm')}"
+              th:data-type-id="${consommation.typeNourriture.id}"
+              th:data-quantite="${consommation.quantite}">
               <td class="mono" th:text="${#temporals.format(consommation.date, 'HH:mm')}"></td>
               <td class="mono" th:text="${consommation.lot.nom}"></td>
               <td class="mono" th:text="${consommation.typeNourriture.nom}"></td>
-              <td class="num" th:text="${consommation.quantite + ' ' + consommation.typeNourriture.unite.libelle}"></td>
+              <td th:text="${consommation.quantite + ' ' + consommation.typeNourriture.unite.libelle}"></td>
+              <td class="num" style="padding-right:10px">
+                <button type="button" class="btn btn-sm"
+                  th:data-id="${consommation.id}"
+                  th:data-lot-id="${consommation.lot.id}"
+                  th:data-date="${#temporals.format(consommation.date, 'yyyy-MM-dd''T''HH:mm')}"
+                  th:data-type-id="${consommation.typeNourriture.id}"
+                  th:data-quantite="${consommation.quantite}"
+                  onclick="event.stopPropagation(); openModifierConsommation(this)">Modifier</button>
+                <button type="button" class="btn btn-dangerSoft btn-sm"
+                  th:data-id="${consommation.id}"
+                  th:data-date="${#temporals.format(consommation.date, 'HH:mm')}"
+                  th:data-lot="${consommation.lot.nom}"
+                  th:data-type="${consommation.typeNourriture.nom}"
+                  th:data-quantite="${consommation.quantite + ' ' + consommation.typeNourriture.unite.libelle}"
+                  onclick="event.stopPropagation(); openDeleteConsommation(this)">Supprimer</button>
+              </td>
             </tr>
           </tbody>
         </table>
@@ -145,6 +167,94 @@
             Ajouter la saisie
           </button>
 
+        </form>
+      </div>
+    </div>
+
+    <div class="modal-overlay" id="modal-modifier-consommation">
+      <div class="modal">
+        <div class="modal-head">
+          <div>
+            <p class="modal-title">Modifier la consommation</p>
+            <p class="modal-sub">Ajuster le lot, l'heure, le type de nourriture ou la quantité.</p>
+          </div>
+          <button class="modal-close" onclick="closeModal('modal-modifier-consommation')" aria-label="Fermer">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+              stroke-linejoin="round">
+              <path d="M18 6 6 18" />
+              <path d="M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+
+        <form id="form-modifier-consommation" action="#" th:object="${ConsommationJournaliere}" method="post">
+          <div class="field">
+            <label>Lot</label>
+            <select id="edit-consommation-lot" th:field="*{lot}">
+              <option value="">-- Sélectionner un lot --</option>
+              <option th:each="lot : ${lots}" th:value="${lot.id}" th:text="${lot.nom}"></option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label>Date</label>
+            <input id="edit-consommation-date" class="mono" type="datetime-local" th:field="*{date}">
+          </div>
+
+          <div class="field">
+            <label>Type de nourriture</label>
+            <select id="edit-consommation-type" th:field="*{typeNourriture}">
+              <option value="">-- Sélectionner une nourriture --</option>
+              <option th:each="typeNourriture : ${typeNourritures}" th:value="${typeNourriture.id}"
+                th:text="${typeNourriture.nom}"></option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label>Quantité (kg ou tas)</label>
+            <input id="edit-consommation-quantite" class="mono" type="number" step="0.01"
+              th:field="*{quantite}" placeholder="0,0">
+          </div>
+
+          <div class="modal-actions">
+            <button type="button" class="btn" onclick="closeModal('modal-modifier-consommation')">Annuler</button>
+            <button type="submit" class="btn btn-primary">Modifier la saisie</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <div class="modal-overlay" id="modal-supprimer-consommation">
+      <div class="modal">
+        <div class="modal-head">
+          <div>
+            <p class="modal-title">Supprimer la consommation</p>
+            <p class="modal-sub" id="supprimer-consommation-label">—</p>
+          </div>
+          <button class="modal-close" data-close-modal="modal-supprimer-consommation" aria-label="Fermer">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+              stroke-linejoin="round">
+              <path d="M18 6 6 18" />
+              <path d="M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+
+        <div class="callout rust" style="margin-bottom:20px">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+            stroke-linejoin="round">
+            <path d="M12 9v4" />
+            <path d="M12 16.5h.01" />
+            <path d="M10.3 3.9 2 18a2 2 0 0 0 1.7 3h16.6a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z" />
+          </svg>
+          <div>Cette suppression est définitive et retire la ligne de l'historique journalier.</div>
+        </div>
+
+        <form id="form-supprimer-consommation" method="post" action="#">
+          <div class="modal-actions">
+            <button type="button" class="btn" data-close-modal="modal-supprimer-consommation">Annuler</button>
+            <button type="submit" class="btn" style="background:var(--rust-deep);color:#fff;border-color:var(--rust-deep)">Supprimer</button>
+          </div>
         </form>
       </div>
     </div>

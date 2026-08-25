@@ -42,30 +42,47 @@
 
     <div class="grid grid-2-1">
       <div class="card">
-        <div style="padding:18px 20px 4px">
+
+        <div class="empty-state" th:if="${#lists.isEmpty(mortalites)}">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"
+            stroke-linejoin="round" style="width:34px;height:34px;margin-bottom:10px;opacity:.5">
+            <circle cx="12" cy="12" r="9" />
+            <path d="M12 7v6" />
+            <path d="M12 16.5h.01" />
+          </svg>
+          <p style="margin:0 0 4px;color:var(--ink)">Aucun perte pour l'instant</p>
+          <p style="margin:0">Aucun lots n'ont pas encore eu de mort. Les pertes de tout les lots
+            confondus apparaîtront ici</p>
+        </div>
+
+        <div style="padding:18px 20px 4px" th:if="${!#lists.isEmpty(mortalites)}">
           <p class="card-title">Registre des pertes — tous lots</p>
         </div>
-        <table style="margin-top:8px">
+        <table style="margin-top:8px" th:if="${!#lists.isEmpty(mortalites)}">
           <thead>
             <tr>
               <th>Date</th>
               <th>Lot</th>
               <th>Nombre</th>
               <th>Cause</th>
+              <th class="num">Actions</th>
             </tr>
           </thead>
           <tbody>
-
-            <tr th:if="${#lists.isEmpty(mortalites)}">
-              <td colspan="4" style="text-align:center;color:var(--ink-faint)">Aucune perte enregistrée pour l'instant.
-              </td>
-            </tr>
-            <tr th:each="mortalite : ${mortalites}" th:data-nom="${mortalite.id}"
-              onclick="openModifierMortalite(this.dataset.nom)">
+            <tr th:each="mortalite : ${mortalites}">
               <td class="mono" th:text="${#temporals.format(mortalite.date, 'dd MMM yyyy')}"></td>
               <td class="mono" th:text="${mortalite.lot.nom}"></td>
               <td class="mono" th:text="${mortalite.nombre}"></td>
               <td class="mono" th:text="${mortalite.cause.libelle}"></td>
+              <td class="num" style="padding-right:10px">
+                <button type="button" class="btn btn-sm" th:data-id="${mortalite.id}"
+                  th:data-date="${#temporals.format(mortalite.date, 'dd MMM yyyy')}" th:data-lot="${mortalite.lot.nom}"
+                  th:data-cause="${mortalite.cause.libelle}" onclick="openModifierMortalite(this)">Modifier</button>
+                <button type="button" class="btn btn-dangerSoft btn-sm" th:data-id="${mortalite.id}"
+                  th:data-date="${#temporals.format(mortalite.date, 'dd MMM yyyy')}" th:data-lot="${mortalite.lot.nom}"
+                  th:data-cause="${mortalite.cause.libelle}" data-open-delete-mortalite="true"
+                  onclick="openDeleteMortalite(this)">Supprimer</button>
+              </td>
             </tr>
             <tr>
           </tbody>
@@ -153,6 +170,42 @@
             <textarea id="modal-notes" rows="2" th:field="*{notes}" placeholder="Détails utiles..."></textarea>
           </div>
           <button class="btn btn-primary" style="width:100%;justify-content:center">Modifier la perte</button>
+        </form>
+      </div>
+    </div>
+
+    <div class="modal-overlay" id="modal-supprimer-mortalite">
+      <div class="modal">
+        <div class="modal-head">
+          <div>
+            <p class="modal-title">Supprimer la perte</p>
+            <p class="modal-sub" id="supprimer-mortalite-nom">—</p>
+          </div>
+          <button class="modal-close" data-close-modal="modal-supprimer-mortalite" aria-label="Fermer">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+              stroke-linejoin="round">
+              <path d="M18 6 6 18" />
+              <path d="M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+
+        <div class="callout rust" style="margin-bottom:20px">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+            stroke-linejoin="round">
+            <path d="M12 9v4" />
+            <path d="M12 16.5h.01" />
+            <path d="M10.3 3.9 2 18a2 2 0 0 0 1.7 3h16.6a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z" />
+          </svg>
+          <div>Cette suppression est définitive. L'effectif restant et les statistiques seront recalculés.</div>
+        </div>
+
+        <form id="form-supprimer-mortalite" method="post" action="#">
+          <div class="modal-actions">
+            <button type="button" class="btn" data-close-modal="modal-supprimer-mortalite">Annuler</button>
+            <button type="submit" class="btn"
+              style="background:var(--rust-deep);color:#fff;border-color:var(--rust-deep)">Supprimer</button>
+          </div>
         </form>
       </div>
     </div>

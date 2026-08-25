@@ -10,4 +10,5 @@ import com.famille.poussin.model.*;
 @Repository
 public interface VenteRepository extends JpaRepository<Vente, Integer>{
     List<Vente> findByLot(Lot lot);
+    List<Vente> findByLotOrderByDateDesc(Lot lot);
 }

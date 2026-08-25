@@ -11,4 +11,5 @@ import com.famille.poussin.model.*;
 @Repository
 public interface ObservationLotRepository extends JpaRepository<ObservationLot, Integer>{
     Optional<List<ObservationLot>> findAllByLot(Lot lot);
+    List<ObservationLot> findAllByLotOrderByDateDesc(Lot lot);
 }

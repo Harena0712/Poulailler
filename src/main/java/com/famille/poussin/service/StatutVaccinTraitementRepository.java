@@ -1,4 +1,4 @@
-package com.famille.poussin.repository;
+package com.famille.poussin.service;
 
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Repository;

@@ -11,6 +11,10 @@ import com.famille.poussin.service.*;
 import com.famille.poussin.dto.*;
 
 import java.util.List;
+import java.math.BigDecimal;
+import java.time.LocalDateTime;
+
+import org.springframework.format.annotation.DateTimeFormat;
 
 @Controller
 @RequestMapping("/consommation-journaliere")
@@ -24,9 +28,6 @@ public class ConsommationJournaliereController {
 
     @Autowired
     private LotService lotService;
-
-    // @Autowired
-    // private ObservationLotService observationLotService;
 
     @GetMapping
     public ModelAndView liste() {
@@ -52,12 +53,47 @@ public class ConsommationJournaliereController {
     public String ajout(@ModelAttribute("ConsommationJournaliere") ConsommationJournaliere consommationJournaliere, RedirectAttributes redirectAttributes) {
 
         try {
-            consommationJournaliereService.save(consommationJournaliere);
+            consommationJournaliereService.ajouterConsommation(consommationJournaliere);
 
             redirectAttributes.addFlashAttribute("succes", "Consommation enregistré avec succès.");
         } catch (Exception e) {
             redirectAttributes.addFlashAttribute("erreur",
-                    "Impossible d'enregistrer la Consommation. Vérifie les informations saisies et réessaie.");
+                    e.getMessage() != null ? e.getMessage()
+                            : "Impossible d'enregistrer la Consommation. Vérifie les informations saisies et réessaie.");
+        }
+
+        return "redirect:/consommation-journaliere";
+    }
+
+    @PostMapping("/{id}/modifier")
+    public String modifier(@PathVariable("id") int id,
+            @RequestParam("lot") int lotId,
+            @RequestParam("date") @DateTimeFormat(pattern = "yyyy-MM-dd'T'HH:mm") LocalDateTime date,
+            @RequestParam("typeNourriture") int typeNourritureId,
+            @RequestParam("quantite") BigDecimal quantite,
+            RedirectAttributes redirectAttributes) {
+
+        try {
+            consommationJournaliereService.modifierConsommation(id, lotId, date, typeNourritureId, quantite);
+
+            redirectAttributes.addFlashAttribute("succes", "Consommation modifiée avec succès.");
+        } catch (Exception e) {
+            redirectAttributes.addFlashAttribute("erreur",
+                    e.getMessage() != null ? e.getMessage()
+                            : "Impossible de modifier la consommation. Vérifie les informations saisies et réessaie.");
+        }
+
+        return "redirect:/consommation-journaliere";
+    }
+
+    @PostMapping("/{id}/supprimer")
+    public String supprimer(@PathVariable("id") int id, RedirectAttributes redirectAttributes) {
+        try {
+            consommationJournaliereService.supprimerConsommation(id);
+            redirectAttributes.addFlashAttribute("succes", "Consommation supprimée avec succès.");
+        } catch (Exception e) {
+            redirectAttributes.addFlashAttribute("erreur", e.getMessage() != null ? e.getMessage()
+                    : "Impossible de supprimer la consommation. Réessaie.");
         }
 
         return "redirect:/consommation-journaliere";

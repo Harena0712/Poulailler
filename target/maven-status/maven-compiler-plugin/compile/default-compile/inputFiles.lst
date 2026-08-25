@@ -1,11 +1,20 @@
 /home/harena/Documents/Poulailler/src/main/java/com/famille/poussin/PoussinApplication.java
 /home/harena/Documents/Poulailler/src/main/java/com/famille/poussin/controller/CategorieNourritureController.java
 /home/harena/Documents/Poulailler/src/main/java/com/famille/poussin/controller/ConsommationJournaliereController.java
+/home/harena/Documents/Poulailler/src/main/java/com/famille/poussin/controller/DashboardController.java
 /home/harena/Documents/Poulailler/src/main/java/com/famille/poussin/controller/LotController.java
 /home/harena/Documents/Poulailler/src/main/java/com/famille/poussin/controller/MortaliteController.java
+/home/harena/Documents/Poulailler/src/main/java/com/famille/poussin/controller/ParametreController.java
+/home/harena/Documents/Poulailler/src/main/java/com/famille/poussin/controller/RentabiliteController.java
+/home/harena/Documents/Poulailler/src/main/java/com/famille/poussin/controller/StockNourritureController.java
 /home/harena/Documents/Poulailler/src/main/java/com/famille/poussin/controller/VaccinTraitementController.java
 /home/harena/Documents/Poulailler/src/main/java/com/famille/poussin/controller/VenteController.java
+/home/harena/Documents/Poulailler/src/main/java/com/famille/poussin/dto/CoutNourritureDTO.java
+/home/harena/Documents/Poulailler/src/main/java/com/famille/poussin/dto/DashboardNourritureDTO.java
 /home/harena/Documents/Poulailler/src/main/java/com/famille/poussin/dto/DetailConsommationTypeDTO.java
+/home/harena/Documents/Poulailler/src/main/java/com/famille/poussin/dto/HistoriquePrixDTO.java
+/home/harena/Documents/Poulailler/src/main/java/com/famille/poussin/dto/ParametreDTO.java
+/home/harena/Documents/Poulailler/src/main/java/com/famille/poussin/dto/ParametrePageDTO.java
 /home/harena/Documents/Poulailler/src/main/java/com/famille/poussin/dto/ResumeConsommationDTO.java
 /home/harena/Documents/Poulailler/src/main/java/com/famille/poussin/dto/TypeNourritureAvecPrixDTO.java
 /home/harena/Documents/Poulailler/src/main/java/com/famille/poussin/dto/TypeNourriturePrixDTO.java
@@ -39,7 +48,6 @@
 /home/harena/Documents/Poulailler/src/main/java/com/famille/poussin/repository/PrixNourritureRepository.java
 /home/harena/Documents/Poulailler/src/main/java/com/famille/poussin/repository/StadeNourritureRepository.java
 /home/harena/Documents/Poulailler/src/main/java/com/famille/poussin/repository/StatutLotRepository.java
-/home/harena/Documents/Poulailler/src/main/java/com/famille/poussin/repository/StatutVaccinTraitementRepository.java
 /home/harena/Documents/Poulailler/src/main/java/com/famille/poussin/repository/StockNourritureRepository.java
 /home/harena/Documents/Poulailler/src/main/java/com/famille/poussin/repository/TypeMouvementStockRepository.java
 /home/harena/Documents/Poulailler/src/main/java/com/famille/poussin/repository/TypeNourritureRepository.java
@@ -58,6 +66,7 @@
 /home/harena/Documents/Poulailler/src/main/java/com/famille/poussin/service/PrixNourritureService.java
 /home/harena/Documents/Poulailler/src/main/java/com/famille/poussin/service/StadeNourritureService.java
 /home/harena/Documents/Poulailler/src/main/java/com/famille/poussin/service/StatutLotService.java
+/home/harena/Documents/Poulailler/src/main/java/com/famille/poussin/service/StatutVaccinTraitementRepository.java
 /home/harena/Documents/Poulailler/src/main/java/com/famille/poussin/service/StatutVaccinTraitementService.java
 /home/harena/Documents/Poulailler/src/main/java/com/famille/poussin/service/StockNourritureService.java
 /home/harena/Documents/Poulailler/src/main/java/com/famille/poussin/service/TypeMouvementStockService.java

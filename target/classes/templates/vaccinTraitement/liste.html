@@ -37,7 +37,7 @@
 
     <div class="grid grid-2-1">
       <div class="card">
-        <div class="empty-state" th:if="${#lists.isEmpty(ventes)}">
+        <div class="empty-state" th:if="${#lists.isEmpty(vaccinTraitements)}">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"
             stroke-linejoin="round" style="width:34px;height:34px;margin-bottom:10px;opacity:.5">
             <path d="M12 2 4 6v6c0 5 3.4 8.4 8 10 4.6-1.6 8-5 8-10V6l-8-4Z" />
@@ -59,11 +59,11 @@
               <th>Type</th>
               <th>Cout</th>
               <th>Statut</th>
+              <th class="num">Actions</th>
             </tr>
           </thead>
           <tbody>
-            <tr th:each="vaccin : ${vaccinTraitements}" th:data-nom="${vaccin.id}"
-              onclick="openModifierVaccin(this.dataset.nom)">
+            <tr th:each="vaccin : ${vaccinTraitements}">
               <td class="mono" th:text="${#temporals.format(vaccin.date, 'dd MMM yyyy')}"></td>
               <td th:text="${vaccin.lot.nom}"></td>
               <td th:text="${vaccin.typeVaccintraitement.libelle}"></td>
@@ -74,6 +74,21 @@
                 <span class="tag tag-progress" th:case="'En cours'" th:text="${vaccin.statut.libelle}"></span>
                 <span class="tag tag-green" th:case="'Termine'" th:text="${vaccin.statut.libelle}"></span>
                 <span class="tag" th:case="*" th:text="${vaccin.statut.libelle}"></span>
+              </td>
+              <td class="num" style="padding-right:10px">
+                <button type="button" class="btn btn-sm"
+                  th:data-id="${vaccin.id}"
+                  th:data-date="${#temporals.format(vaccin.date, 'dd MMM yyyy')}"
+                  th:data-lot="${vaccin.lot.nom}"
+                  th:data-type="${vaccin.typeVaccintraitement.libelle}"
+                  onclick="openModifierVaccin(this)">Modifier</button>
+                <button type="button" class="btn btn-dangerSoft btn-sm"
+                  th:data-id="${vaccin.id}"
+                  th:data-date="${#temporals.format(vaccin.date, 'dd MMM yyyy')}"
+                  th:data-lot="${vaccin.lot.nom}"
+                  th:data-type="${vaccin.typeVaccintraitement.libelle}"
+                  data-open-delete-vaccin="true"
+                  onclick="openDeleteVaccin(this)">Supprimer</button>
               </td>
             </tr>
           </tbody>
@@ -214,6 +229,41 @@
               placeholder="Optionnelle (Dosage, remarques...)"></textarea>
           </div>
           <button class="btn btn-primary" type="submit" style="width:100%;justify-content:center">Modifier</button>
+        </form>
+      </div>
+    </div>
+
+    <div class="modal-overlay" id="modal-supprimer-vaccin">
+      <div class="modal">
+        <div class="modal-head">
+          <div>
+            <p class="modal-title">Supprimer l'événement</p>
+            <p class="modal-sub" id="supprimer-vaccin-nom">—</p>
+          </div>
+          <button class="modal-close" data-close-modal="modal-supprimer-vaccin" aria-label="Fermer">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+              stroke-linejoin="round">
+              <path d="M18 6 6 18" />
+              <path d="M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+
+        <div class="callout rust" style="margin-bottom:20px">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+            stroke-linejoin="round">
+            <path d="M12 9v4" />
+            <path d="M12 16.5h.01" />
+            <path d="M10.3 3.9 2 18a2 2 0 0 0 1.7 3h16.6a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z" />
+          </svg>
+          <div>Cette suppression est définitive et retire l'événement du suivi sanitaire.</div>
+        </div>
+
+        <form id="form-supprimer-vaccin" method="post" action="#">
+          <div class="modal-actions">
+            <button type="button" class="btn" data-close-modal="modal-supprimer-vaccin">Annuler</button>
+            <button type="submit" class="btn" style="background:var(--rust-deep);color:#fff;border-color:var(--rust-deep)">Supprimer</button>
+          </div>
         </form>
       </div>
     </div>

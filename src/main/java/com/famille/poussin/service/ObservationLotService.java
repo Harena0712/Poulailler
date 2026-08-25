@@ -33,8 +33,7 @@ public class ObservationLotService {
     }
 
     public List<ObservationLot> getAllByIdLot(Lot lot) {
-        return repo.findAllByLot(lot)
-                .orElseThrow(() -> new RuntimeException("Observation du lot n°" + lot.getId() + " introuvable"));
+        return repo.findAllByLotOrderByDateDesc(lot);
     }
 
 }

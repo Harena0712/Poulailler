@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org" xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout" layout:decorate="~{layout}">
+<head><title>Tableau de bord</title></head>
+<body>
+  <main layout:fragment="content">
+    <div class="page-head">
+      <p class="eyebrow">Vue d'ensemble</p>
+      <div class="page-title-row"><div><h1 class="page-title">Tableau de bord</h1><p class="page-desc">Suivez les effectifs, les coûts, les ventes et le stock de votre élevage.</p></div></div>
+      <hr class="rule">
+    </div>
+
+    <div class="grid grid-4" style="margin-bottom:22px">
+      <div class="card"><p class="stat-label">Effectif actuel</p><div class="stat-value"><span th:text="${effectifActuel}">0</span><span class="stat-unit"> / <span th:text="${effectifInitial}">0</span></span></div><span class="stat-delta delta-flat">Effectif initial total</span></div>
+      <div class="card"><p class="stat-label">Investissement total</p><div class="stat-value"><span th:text="${#numbers.formatDecimal(investissementTotal, 1, 'WHITESPACE', 0, 'POINT')}">0</span><span class="stat-unit"> Ar</span></div><span class="stat-delta delta-flat"><span th:text="${#numbers.formatDecimal(coutParPoussin, 1, 'WHITESPACE', 0, 'POINT')}">0</span> Ar / poussin actuel</span></div>
+      <div class="card"><p class="stat-label">Revenu des ventes</p><div class="stat-value"><span th:text="${#numbers.formatDecimal(revenuTotal, 1, 'WHITESPACE', 0, 'POINT')}">0</span><span class="stat-unit"> Ar</span></div><span class="stat-delta delta-flat"><span th:text="${quantiteVendue}">0</span> poussin(s) vendu(s)</span></div>
+      <div class="card"><p class="stat-label">Prochain vaccin</p><div class="stat-value" th:if="${prochainVaccin != null}" th:text="${#temporals.format(prochainVaccin.date, 'dd MMM')}">—</div><div class="stat-value" th:unless="${prochainVaccin != null}">—</div><span class="stat-delta delta-up" th:if="${prochainVaccin != null}" th:text="${joursAvantProchainVaccin == 0 ? 'aujourd’hui' : 'dans ' + joursAvantProchainVaccin + ' jour(s)'}">dans 0 jour</span><span class="stat-delta delta-flat" th:unless="${prochainVaccin != null}">Aucune échéance prévue</span></div>
+    </div>
+
+    <div class="callout rust" style="margin-bottom:26px" th:if="${!#lists.isEmpty(stocksBas)}">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 9v4"/><path d="M12 16.5h.01"/><path d="M10.3 3.9 2 18a2 2 0 0 0 1.7 3h16.6a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/></svg>
+      <div><strong>Stock bas : <span th:text="${stocksBasNoms}">Nourriture</span></strong>Prévoir un réapprovisionnement : quantité inférieure ou égale à <span th:text="${seuilStockBas}">2</span>.</div>
+    </div>
+
+    <div class="grid grid-2-1">
+      <div class="card">
+        <div class="card-head"><div><p class="card-title">Coût de nourriture par type</p><p class="card-sub">Répartition des achats enregistrés.</p></div><a th:href="@{/rentabilite}" class="btn btn-sm">Voir le rapport</a></div>
+        <div class="empty-state" th:if="${#lists.isEmpty(repartitionNourriture)}"><p style="margin:0">Aucun type de nourriture configuré.</p></div>
+        <div class="food-cost-chart" th:if="${!#lists.isEmpty(repartitionNourriture)}">
+          <svg viewBox="0 0 140 140" class="food-cost-donut" role="img" aria-label="Répartition du coût de nourriture">
+            <circle cx="70" cy="70" r="54" fill="none" stroke="var(--border-soft)" stroke-width="22"/>
+            <circle th:each="cout : ${repartitionNourriture}" th:if="${cout.part > 0}"
+              cx="70" cy="70" r="54" fill="none" th:attr="stroke=${cout.couleur},stroke-dasharray=${cout.dashArray},stroke-dashoffset=${cout.dashOffset}"
+              stroke-width="22" transform="rotate(-90 70 70)"/>
+            <text x="70" y="66" text-anchor="middle" class="food-cost-total" th:text="${#numbers.formatDecimal(totalCoutNourriture, 1, 'WHITESPACE', 0, 'POINT')}">0</text>
+            <text x="70" y="82" text-anchor="middle" class="food-cost-label">Ar au total</text>
+          </svg>
+          <div class="food-cost-legend">
+            <div class="food-cost-row" th:each="cout : ${repartitionNourriture}">
+              <span class="food-cost-name"><span class="food-cost-dot" th:style="${'background:' + (cout.part > 0 ? cout.couleur : 'var(--border-soft)')}"></span><span th:text="${cout.type}">Nourriture</span></span>
+              <span class="mono"><span th:text="${#numbers.formatDecimal(cout.cout, 1, 'WHITESPACE', 0, 'POINT')}">0</span> Ar <span class="food-cost-percent" th:text="${'· ' + #numbers.formatDecimal(cout.part, 1, 1) + ' %'}">· 0 %</span></span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head"><p class="card-title">État du stock</p></div>
+        <div class="empty-state" th:if="${#lists.isEmpty(typesNourriture)}"><p style="margin:0">Aucun type de nourriture configuré.</p></div>
+        <div class="dashboard-list" th:if="${!#lists.isEmpty(typesNourriture)}"><div class="dashboard-list-row" th:each="type : ${typesNourriture}"><span th:text="${type.nom}">Nourriture</span><span class="tag" th:classappend="${quantitesStock[type.id].compareTo(seuilStockBas) <= 0} ? ' tag-rust' : ' tag-accent'"><span th:text="${#numbers.formatDecimal(quantitesStock[type.id], 1, 2)}">0</span><span th:text="${type.unite != null ? ' ' + type.unite.libelle : ''}"></span></span></div></div>
+        <a th:href="@{/stock-nourriture}" class="btn btn-sm" style="width:100%;justify-content:center;margin-top:16px">Gérer le stock</a>
+      </div>
+    </div>
+  </main>
+</body>
+</html>
